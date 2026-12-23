@@ -1598,6 +1598,44 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
       flex-shrink: 0;
     }
+    .drop-badge {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: var(--red-soft);
+      color: var(--red-text);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      vertical-align: middle;
+    }
+    .drop-badge.zero {
+      background: var(--green-soft);
+      color: var(--green-text);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .kpi-breakdown {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-breakdown-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .kpi-breakdown-label { color: var(--muted); font-weight: 550; }
+    .kpi-breakdown-val { font-weight: 650; }
 
     /* Floating hover tooltip */
     #floatingTip {
@@ -2099,20 +2137,49 @@
         </div>
 
         <div class="kpis">
-          <div class="kpi rev" data-hint="Total Actual Revenue (USD) across displayed runs, with 70% share below.">
-            <div class="label">Total Revenue (Actual)</div>
-            <div class="value" id="logKpiTotalActual">$0.00</div>
-            <div class="sub" id="logKpiTotal70">$0.00 at 70%</div>
+          <div class="kpi rev" data-hint="Total Original Revenue (USD), split into Appended and Omitted with % drop vs total.">
+            <div class="label">Original Revenue (USD)</div>
+            <div class="value" id="logKpiOrigTotal">$0.00</div>
+            <div class="kpi-breakdown">
+              <div class="kpi-breakdown-row">
+                <span class="kpi-breakdown-label">Appended</span>
+                <span class="kpi-breakdown-val" id="logKpiOrigAppended">$0.00</span>
+              </div>
+              <div class="kpi-breakdown-row">
+                <span class="kpi-breakdown-label">Omitted</span>
+                <span><span class="kpi-breakdown-val" id="logKpiOrigOmitted">$0.00</span><span class="drop-badge zero" id="logKpiOrigDrop">0.0%</span></span>
+              </div>
+            </div>
           </div>
-          <div class="kpi comm" data-hint="Appended Actual Revenue (USD) across displayed runs, with 70% share below.">
-            <div class="label">Appended Revenue (Actual)</div>
-            <div class="value" id="logKpiAppendedActual">$0.00</div>
-            <div class="sub" id="logKpiAppended70">$0.00 at 70%</div>
+
+          <div class="kpi comm" data-hint="Total Actual Commission (USD), split into Appended and Omitted with % drop vs total.">
+            <div class="label">Actual Commission (USD)</div>
+            <div class="value" id="logKpiActualTotal">$0.00</div>
+            <div class="kpi-breakdown">
+              <div class="kpi-breakdown-row">
+                <span class="kpi-breakdown-label">Appended</span>
+                <span class="kpi-breakdown-val" id="logKpiActualAppended">$0.00</span>
+              </div>
+              <div class="kpi-breakdown-row">
+                <span class="kpi-breakdown-label">Omitted</span>
+                <span><span class="kpi-breakdown-val" id="logKpiActualOmitted">$0.00</span><span class="drop-badge zero" id="logKpiActualDrop">0.0%</span></span>
+              </div>
+            </div>
           </div>
-          <div class="kpi ld" data-hint="Omitted Actual Revenue (USD) across displayed runs, with 70% share below.">
-            <div class="label">Omitted Revenue (Actual)</div>
-            <div class="value" id="logKpiOmittedActual">$0.00</div>
-            <div class="sub" id="logKpiOmitted70">$0.00 at 70%</div>
+
+          <div class="kpi ld" data-hint="Total Assumed Commission 70% (USD), split into Appended and Omitted with % drop vs total.">
+            <div class="label">Assumed Commission 70% (USD)</div>
+            <div class="value" id="logKpiAssumedTotal">$0.00</div>
+            <div class="kpi-breakdown">
+              <div class="kpi-breakdown-row">
+                <span class="kpi-breakdown-label">Appended</span>
+                <span class="kpi-breakdown-val" id="logKpiAssumedAppended">$0.00</span>
+              </div>
+              <div class="kpi-breakdown-row">
+                <span class="kpi-breakdown-label">Omitted</span>
+                <span><span class="kpi-breakdown-val" id="logKpiAssumedOmitted">$0.00</span><span class="drop-badge zero" id="logKpiAssumedDrop">0.0%</span></span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -4164,13 +4231,17 @@
         $(id).dataset.val = '0';
         $(id).textContent = '0';
       });
-      ['logKpiTotalActual', 'logKpiAppendedActual', 'logKpiOmittedActual'].forEach((id) => {
+      ['logKpiOrigTotal', 'logKpiActualTotal', 'logKpiAssumedTotal'].forEach((id) => {
         $(id).dataset.val = '0';
         $(id).textContent = '$0.00';
       });
-      $('logKpiTotal70').textContent = '$0.00 at 70%';
-      $('logKpiAppended70').textContent = '$0.00 at 70%';
-      $('logKpiOmitted70').textContent = '$0.00 at 70%';
+      ['logKpiOrigAppended', 'logKpiOrigOmitted', 'logKpiActualAppended', 'logKpiActualOmitted', 'logKpiAssumedAppended', 'logKpiAssumedOmitted'].forEach((id) => {
+        $(id).textContent = '$0.00';
+      });
+      ['logKpiOrigDrop', 'logKpiActualDrop', 'logKpiAssumedDrop'].forEach((id) => {
+        $(id).textContent = '0.0%';
+        $(id).className = 'drop-badge zero';
+      });
       $('logKpiSuccess').dataset.val = '0';
       $('logKpiSuccess').textContent = '0%';
       $('logKpiSuccessSub').textContent = '0 successful';
@@ -4276,18 +4347,41 @@
     }
 
     function isLogNumericCol(col) {
-      return /(rows|matched|skipped|start row|revenue|usd)/i.test(col);
+      return /(rows|matched|skipped|start row|revenue|commission|usd)/i.test(col);
     }
 
     function isLogCurrencyCol(col) {
-      return /(revenue|usd)/i.test(col);
+      return /(revenue|commission|usd)/i.test(col);
     }
 
     function formatUsd(val) {
       return '$' + Number(val || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
-    function renderLogCell(col, val) {
+    function calcDropPct(omitted, total) {
+      if (!total || total <= 0) return null;
+      return (omitted / total) * 100;
+    }
+
+    function renderDropBadgeHtml(omitted, total) {
+      const pct = calcDropPct(omitted, total);
+      if (pct === null) return '';
+      const isZero = Math.abs(pct) < 0.05;
+      const label = isZero ? '0.0%' : `-${pct.toFixed(1)}%`;
+      const hint = `${pct.toFixed(2)}% of ${formatUsd(total)} total`;
+      return `<span class="drop-badge${isZero ? ' zero' : ''}" data-hint="${escapeHtml(hint)}">${label}</span>`;
+    }
+
+    function getOmittedTotalKey(col) {
+      const clean = col.toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (!clean.startsWith('omitted')) return null;
+      if (clean.includes('originalrevenue')) return 'Total Original Revenue (USD)';
+      if (clean.includes('actualcommission')) return 'Total Actual Commission (USD)';
+      if (clean.includes('assumedcommission70')) return 'Total Assumed Commission 70% (USD)';
+      return null;
+    }
+
+    function renderLogCell(col, val, row) {
       const text = val === undefined || val === null ? '' : String(val);
       if (/^status$/i.test(col.trim())) {
         const up = text.trim().toUpperCase();
@@ -4304,7 +4398,9 @@
       if (isLogCurrencyCol(col)) {
         const n = parseLogNumber(text);
         if (n !== null) {
-          return `<td class="num">${escapeHtml(formatUsd(n))}</td>`;
+          const totalKey = getOmittedTotalKey(col);
+          const badge = totalKey && row ? renderDropBadgeHtml(n, getLogNum(row, totalKey)) : '';
+          return `<td class="num">${escapeHtml(formatUsd(n))}${badge}</td>`;
         }
         return `<td class="num">${escapeHtml(text)}</td>`;
       }
@@ -4340,21 +4436,40 @@
 
       // KPIs across displayed rows
       let okCount = 0, fetched = 0, appended = 0, unmatched = 0, dupes = 0;
-      let totalActual = 0, total70 = 0, appActual = 0, app70 = 0, omitActual = 0, omit70 = 0;
+      let origTotal = 0, origApp = 0, origOmit = 0;
+      let actTotal = 0, actApp = 0, actOmit = 0;
+      let assTotal = 0, assApp = 0, assOmit = 0;
       for (const r of rows) {
         if (String(getLogField(r, 'Status')).trim().toUpperCase() === 'SUCCESS') okCount++;
         fetched += getLogNum(r, 'Rows Fetched');
         appended += getLogNum(r, 'Rows Appended');
         unmatched += getLogNum(r, 'Skipped Unmatched/Invalid');
         dupes += getLogNum(r, 'Skipped Duplicate Order IDs');
-        totalActual += getLogNum(r, 'Total Actual Revenue (USD)');
-        total70 += getLogNum(r, 'Total 70% Revenue (USD)');
-        appActual += getLogNum(r, 'Appended Actual Revenue (USD)');
-        app70 += getLogNum(r, 'Appended 70% Revenue (USD)');
-        omitActual += getLogNum(r, 'Omitted Actual Revenue (USD)');
-        omit70 += getLogNum(r, 'Omitted 70% Revenue (USD)');
+        origTotal += getLogNum(r, 'Total Original Revenue (USD)');
+        origApp += getLogNum(r, 'Appended Original Revenue (USD)');
+        origOmit += getLogNum(r, 'Omitted Original Revenue (USD)');
+        actTotal += getLogNum(r, 'Total Actual Commission (USD)');
+        actApp += getLogNum(r, 'Appended Actual Commission (USD)');
+        actOmit += getLogNum(r, 'Omitted Actual Commission (USD)');
+        assTotal += getLogNum(r, 'Total Assumed Commission 70% (USD)');
+        assApp += getLogNum(r, 'Appended Assumed Commission 70% (USD)');
+        assOmit += getLogNum(r, 'Omitted Assumed Commission 70% (USD)');
       }
       const pct = rows.length > 0 ? Math.round((okCount / rows.length) * 100) : 0;
+
+      function applyDropBadge(id, omitted, total) {
+        const el = $(id);
+        const drop = calcDropPct(omitted, total);
+        if (drop === null || Math.abs(drop) < 0.05) {
+          el.textContent = '0.0%';
+          el.className = 'drop-badge zero';
+          el.setAttribute('data-hint', drop === null ? 'No total recorded yet.' : '0.00% dropped');
+        } else {
+          el.textContent = `-${drop.toFixed(1)}%`;
+          el.className = 'drop-badge';
+          el.setAttribute('data-hint', `${drop.toFixed(2)}% of ${formatUsd(total)} total`);
+        }
+      }
 
       animateNumber($('logKpiRuns'), rows.length, (v) => Math.round(v).toLocaleString());
       animateNumber($('logKpiSuccess'), pct, (v) => `${Math.round(v)}%`);
@@ -4363,12 +4478,21 @@
       animateNumber($('logKpiAppended'), appended, (v) => Math.round(v).toLocaleString());
       animateNumber($('logKpiSkipped'), unmatched + dupes, (v) => Math.round(v).toLocaleString());
       $('logKpiSkippedSub').textContent = `${unmatched.toLocaleString()} unmatched · ${dupes.toLocaleString()} dupes`;
-      animateNumber($('logKpiTotalActual'), totalActual, formatUsd);
-      $('logKpiTotal70').textContent = `${formatUsd(total70)} at 70%`;
-      animateNumber($('logKpiAppendedActual'), appActual, formatUsd);
-      $('logKpiAppended70').textContent = `${formatUsd(app70)} at 70%`;
-      animateNumber($('logKpiOmittedActual'), omitActual, formatUsd);
-      $('logKpiOmitted70').textContent = `${formatUsd(omit70)} at 70%`;
+
+      animateNumber($('logKpiOrigTotal'), origTotal, formatUsd);
+      $('logKpiOrigAppended').textContent = formatUsd(origApp);
+      $('logKpiOrigOmitted').textContent = formatUsd(origOmit);
+      applyDropBadge('logKpiOrigDrop', origOmit, origTotal);
+
+      animateNumber($('logKpiActualTotal'), actTotal, formatUsd);
+      $('logKpiActualAppended').textContent = formatUsd(actApp);
+      $('logKpiActualOmitted').textContent = formatUsd(actOmit);
+      applyDropBadge('logKpiActualDrop', actOmit, actTotal);
+
+      animateNumber($('logKpiAssumedTotal'), assTotal, formatUsd);
+      $('logKpiAssumedAppended').textContent = formatUsd(assApp);
+      $('logKpiAssumedOmitted').textContent = formatUsd(assOmit);
+      applyDropBadge('logKpiAssumedDrop', assOmit, assTotal);
 
       if (!rows.length) {
         empty.innerHTML = total === 0
@@ -4398,7 +4522,7 @@
       });
 
       const tbody = document.querySelector('#logTable tbody');
-      tbody.innerHTML = rows.map((r) => '<tr>' + headers.map((h) => renderLogCell(h, r[h])).join('') + '</tr>').join('');
+      tbody.innerHTML = rows.map((r) => '<tr>' + headers.map((h) => renderLogCell(h, r[h], r)).join('') + '</tr>').join('');
     }
 
     async function fetchUploadLog(tab = activeLogTab) {
