@@ -1,0 +1,2368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='%231e293b' stroke='%23334155' stroke-width='2'/%3E%3Crect x='15' y='34' width='8' height='16' rx='2' fill='%2338bdf8'/%3E%3Crect x='28' y='26' width='8' height='24' rx='2' fill='%23f97316'/%3E%3Crect x='41' y='18' width='8' height='32' rx='2' fill='%2310b981'/%3E%3Cpath d='M16 27 L30 19 L45 12' fill='none' stroke='%23f8fafc' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='45' cy='12' r='3' fill='%2310b981'/%3E%3C/svg%3E" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-elevated: #111c33;
+      --panel: #1e293b;
+      --panel-hover: #25334a;
+      --border: #334155;
+      --border-strong: #475569;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --accent-soft: rgba(249, 115, 22, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Login View */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(249, 115, 22, 0.10), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.08), transparent 45%),
+        var(--bg);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .login-brand h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .login-brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .login-field { margin-bottom: 16px; }
+
+    .login-error {
+      display: none;
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      font-size: 0.82rem;
+    }
+    .login-error.show { display: block; }
+
+    .login-notice {
+      display: none;
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+      font-size: 0.82rem;
+    }
+    .login-notice.show { display: block; }
+
+    .login-footnote {
+      margin-top: 16px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* App Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 24px;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), #fb923c);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 650;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .session-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text-soft);
+      font-variant-numeric: tabular-nums;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px var(--green-soft);
+      flex-shrink: 0;
+    }
+    .session-pill.warn .dot {
+      background: var(--amber);
+      box-shadow: 0 0 0 3px var(--amber-soft);
+    }
+    .session-pill.err .dot {
+      background: var(--red);
+      box-shadow: 0 0 0 3px var(--red-soft);
+    }
+
+    main {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 20px 24px 56px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 0.88rem;
+      font-weight: 650;
+      color: var(--text);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .grid-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    .grid-primary {
+      display: grid;
+      grid-template-columns: minmax(250px, 1.5fr) repeat(2, minmax(145px, 0.9fr)) repeat(2, minmax(85px, 0.5fr)) minmax(150px, 0.85fr);
+      gap: 12px;
+      align-items: end;
+    }
+    @media (max-width: 1024px) {
+      .grid-primary { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    }
+
+    label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 550;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-size: 0.85rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    input::placeholder { color: #64748b; }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #334155;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 550;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      white-space: nowrap;
+    }
+    button:hover:not(:disabled) { background: #475569; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    button.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    button.ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-soft);
+    }
+    button.ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.06); }
+    button.success {
+      background: var(--green-soft);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+    button.success:hover:not(:disabled) { background: rgba(16, 185, 129, 0.24); }
+    button.sm { padding: 5px 10px; font-size: 0.76rem; }
+
+    .input-group {
+      display: flex;
+      gap: 6px;
+    }
+    .input-group input { flex: 1; }
+
+    .endpoint-note {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      font-size: 0.79rem;
+      color: var(--text-soft);
+    }
+
+    .presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(51, 65, 85, 0.7);
+    }
+    .presets { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .presets-label { font-size: 0.74rem; color: var(--muted); margin-right: 4px; }
+    .presets button { font-size: 0.76rem; padding: 5px 10px; background: var(--bg); }
+    .presets button.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #fdba74;
+    }
+
+    .lag-note { font-size: 0.74rem; color: var(--muted); }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .chip {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: #fdba74; }
+
+    /* Integration Codes Picker */
+    .integration-picker {
+      grid-column: 1 / -1;
+      background: var(--bg-elevated);
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+    .integration-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .integration-top label { margin: 0; }
+    .integration-status {
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+    .integration-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .int-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-soft);
+      font-size: 0.79rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .int-chip:hover {
+      border-color: var(--border-strong);
+      background: var(--panel-hover);
+    }
+    .int-chip.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #fdba74;
+    }
+    .int-chip .check {
+      font-size: 0.72rem;
+      width: 14px;
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .int-chip .remove {
+      margin-left: 2px;
+      color: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 700;
+      padding: 0 2px;
+      line-height: 1;
+    }
+    .int-chip .remove:hover { color: #fecaca; }
+    .integration-add {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      max-width: 380px;
+    }
+    .integration-add input {
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    details.filters-panel {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: rgba(15, 23, 42, 0.45);
+    }
+    details.filters-panel summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+    }
+    details.filters-panel summary::-webkit-details-marker { display: none; }
+    details.filters-panel summary:hover { color: var(--text); }
+    .summary-left { display: flex; align-items: center; gap: 8px; }
+    .summary-arrow { transition: transform 0.15s; font-size: 0.7rem; color: var(--muted); }
+    details.filters-panel[open] .summary-arrow { transform: rotate(90deg); }
+    .filter-count {
+      font-size: 0.68rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: none;
+    }
+    .filter-count.show { display: inline-block; }
+    .filters-body {
+      padding: 12px 14px 14px;
+      border-top: 1px solid var(--border);
+    }
+    .filters-subhead {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 14px 0 8px;
+      font-weight: 650;
+    }
+    .filters-subhead:first-child { margin-top: 0; }
+    .filters-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(51, 65, 85, 0.55);
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+    .checkbox-label input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+      accent-color: var(--accent);
+    }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--text-soft);
+    }
+    .status-strip.err {
+      background: var(--red-soft);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+    .status-strip.ok {
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 17px;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: var(--border-strong);
+    }
+    .kpi.rev::before { background: var(--blue); }
+    .kpi.comm::before { background: var(--green); }
+    .kpi.bk::before { background: var(--accent); }
+    .kpi .label { font-size: 0.74rem; color: var(--muted); font-weight: 550; }
+    .kpi .value { font-size: 1.5rem; font-weight: 700; margin-top: 4px; letter-spacing: -0.02em; }
+    .kpi .sub { font-size: 0.71rem; color: var(--muted); margin-top: 2px; }
+    .kpi.rev .value { color: var(--blue); }
+    .kpi.comm .value { color: var(--green); }
+
+    .view-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .tabs {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    .tabs button {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+    .tabs button:hover:not(.active) { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+    .tabs button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .export-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .chart-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    .segmented button {
+      background: transparent;
+      border: none;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .segmented button.active {
+      background: var(--panel-hover);
+      color: var(--text);
+    }
+
+    .chart-wrap { position: relative; height: 340px; width: 100%; }
+
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .table-search { max-width: 300px; }
+    .table-meta { font-size: 0.76rem; color: var(--muted); }
+
+    .table-wrap {
+      overflow: auto;
+      max-height: 500px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th, td {
+      padding: 8px 12px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      background: #0b1220;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    th:hover { color: var(--text); background: #131e33; }
+    th .sort-ind { margin-left: 5px; font-size: 0.65rem; color: var(--accent); }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .empty-state strong { display: block; color: var(--text-soft); font-size: 0.96rem; margin-bottom: 6px; }
+
+    .json-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    pre {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      overflow: auto;
+      max-height: 460px;
+      font-size: 0.78rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin: 0;
+      color: #e2e8f0;
+    }
+
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 10000;
+      background: #0b1220;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.err { border-color: rgba(239, 68, 68, 0.6); color: #fecaca; }
+
+    /* Floating hover tooltip */
+    #floatingTip {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      max-width: 280px;
+      background: #020617;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 0.74rem;
+      line-height: 1.4;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+    }
+    #floatingTip.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <!-- Login View -->
+  <section id="loginView" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="12" width="4" height="8" rx="1" fill="currentColor" stroke="none"></rect>
+            <rect x="10" y="8" width="4" height="12" rx="1" fill="currentColor" stroke="none"></rect>
+            <rect x="17" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"></rect>
+          </svg>
+        </div>
+        <div>
+          <h1>Report Dashboard</h1>
+          <p>Sign in to access your reporting dashboard</p>
+        </div>
+      </div>
+
+      <div id="loginNotice" class="login-notice"></div>
+      <div id="loginError" class="login-error"></div>
+
+      <form id="loginForm" autocomplete="off">
+        <div class="login-field">
+          <label for="loginUrl">Server URL</label>
+          <input id="loginUrl" type="url" placeholder="https://your-server-url" required autocomplete="off" />
+        </div>
+
+        <div class="login-field">
+          <label for="loginKey">Access Key</label>
+          <div class="input-group">
+            <input id="loginKey" type="password" placeholder="Enter your access key" required autocomplete="off" />
+            <button type="button" class="ghost sm" id="btnToggleLoginKey">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="primary" id="btnLogin" style="width:100%; height:42px; margin-top:4px;">
+          Sign In
+        </button>
+      </form>
+
+      <div class="login-footnote">Sessions automatically expire after 2 hours for security.</div>
+    </div>
+  </section>
+
+  <!-- Main Dashboard View -->
+  <div id="appView" style="display:none;">
+    <header>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="12" width="4" height="8" rx="1" fill="currentColor" stroke="none"></rect>
+            <rect x="10" y="8" width="4" height="12" rx="1" fill="currentColor" stroke="none"></rect>
+            <rect x="17" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"></rect>
+          </svg>
+        </div>
+        <div>
+          <h1>Report Dashboard</h1>
+          <div class="brand-sub">Performance, Transactions, Leads &amp; Searches</div>
+        </div>
+      </div>
+      <div class="toolbar-actions">
+        <span id="sessionPill" class="session-pill" data-hint="Time remaining before you will need to sign in again.">
+          <span class="dot"></span>
+          <span id="sessionLabel">Session: 2h 00m</span>
+        </span>
+        <button type="button" id="btnPing" data-hint="Verify that the server is reachable.">Check Connection</button>
+        <button type="button" class="ghost" id="btnLogout" data-hint="Clear your current session and return to the sign-in screen.">Sign Out</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Main Query Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title"><span class="step-num">1</span> Build Your Report Query</h2>
+          <span class="lag-note" id="lagNote"></span>
+        </div>
+
+        <div class="grid-primary">
+          <div data-hint="Choose which report you want to load.">
+            <label for="endpoint">Report</label>
+            <select id="endpoint">
+              <optgroup label="Aggregated Reports">
+                <option value="/api/performance">Performance Summary</option>
+                <option value="/api/searches">Search Counts</option>
+              </optgroup>
+              <optgroup label="Transactions (Leads &amp; Bookings)">
+                <option value="/api/transactions">All Transactions (Core Fields)</option>
+                <option value="/api/transactions/Flights">Transactions — Flights</option>
+                <option value="/api/transactions/Hotels">Transactions — Hotels</option>
+                <option value="/api/transactions/Cars">Transactions — Cars</option>
+              </optgroup>
+              <optgroup label="Leads Only (Click-outs)">
+                <option value="/api/transactions/leads">All Leads (Core Fields)</option>
+                <option value="/api/transactions/leads/Flights">Leads — Flights</option>
+                <option value="/api/transactions/leads/Hotels">Leads — Hotels</option>
+                <option value="/api/transactions/leads/Cars">Leads — Cars</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div data-hint="Inclusive report start date.">
+            <label for="startDate">Start Date</label>
+            <input id="startDate" type="date" />
+          </div>
+
+          <div data-hint="Inclusive report end date. Latest available is 2 days ago.">
+            <label for="endDate">End Date</label>
+            <input id="endDate" type="date" />
+          </div>
+
+          <div data-hint="Number of rows to load per page.">
+            <label for="pageSize">Page Size</label>
+            <input id="pageSize" type="number" value="200" min="1" max="1000" />
+          </div>
+
+          <div data-hint="Page number to load.">
+            <label for="page">Page</label>
+            <input id="page" type="number" value="1" min="1" />
+          </div>
+
+          <div>
+            <button type="button" class="primary" id="btnFetch" style="width:100%; height:38px;" data-hint="Load report data for the selected dates and filters.">
+              <span id="fetchBtnText">Fetch Report</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="endpoint-note" id="endpointNote"></div>
+
+        <!-- Date Presets -->
+        <div class="presets-row">
+          <div class="presets">
+            <span class="presets-label">Quick Range:</span>
+            <button type="button" data-preset="7" data-hint="Last 7 complete days ending 2 days ago.">Last 7 Days</button>
+            <button type="button" data-preset="14" class="active" data-hint="Last 14 complete days ending 2 days ago.">Last 14 Days</button>
+            <button type="button" data-preset="30" data-hint="Last 30 complete days ending 2 days ago.">Last 30 Days</button>
+            <button type="button" data-preset="mtd" data-hint="From the 1st of this month through 2 days ago.">This Month</button>
+            <button type="button" data-preset="lastMonth" data-hint="Full previous calendar month.">Last Month</button>
+          </div>
+          <span class="lag-note">End dates automatically cap at 2 days ago (reporting delay).</span>
+        </div>
+
+        <!-- Collapsible Filters -->
+        <details class="filters-panel" id="filtersPanel">
+          <summary>
+            <span class="summary-left">
+              <span class="summary-arrow">▶</span>
+              <span>Filters &amp; Options</span>
+              <span class="filter-count" id="filterCount">0 active</span>
+            </span>
+            <span class="card-hint">Integration codes, grouping, countries, labels, devices</span>
+          </summary>
+          <div class="filters-body">
+            <!-- Integration Codes Multi-Select + Custom Add -->
+            <div class="filters-subhead">Integration Codes</div>
+            <div class="integration-picker" data-hint="Optional. Leave empty to include all integration codes, select one or both presets, or add your own.">
+              <div class="integration-top">
+                <label>Select Integration Code(s)</label>
+                <span class="integration-status" id="integrationStatus">None selected (all included)</span>
+              </div>
+              <div class="integration-chips" id="integrationChips"></div>
+              <div class="integration-add">
+                <input id="customIntegrationInput" type="text" placeholder="Add integration code (e.g. kan_123456_789012)" autocomplete="off" />
+                <button type="button" class="sm" id="btnAddIntegration">Add</button>
+              </div>
+            </div>
+
+            <!-- Performance-only group -->
+            <div id="groupPerformance">
+              <div class="filters-subhead">Performance Report Options</div>
+              <div class="grid-controls">
+                <div data-hint="Comma-separated dimensions to group results by, e.g. Date, VerticalCode, Label, HotelCountry.">
+                  <label for="fAggregateBy">Group By (aggregateBy)</label>
+                  <input id="fAggregateBy" type="text" value="Date,VerticalCode" placeholder="Date,VerticalCode" />
+                  <div class="quick-chips">
+                    <span class="chip" data-agg="Date">Date</span>
+                    <span class="chip" data-agg="Date,VerticalCode">Date,Vertical</span>
+                    <span class="chip" data-agg="VerticalCode">Vertical</span>
+                    <span class="chip" data-agg="Date,Label">Date,Label</span>
+                    <span class="chip" data-agg="Date,HotelCountry">Date,Country</span>
+                  </div>
+                </div>
+                <div data-hint="Sort order and optional direction, e.g. Commission,Revenue-desc.">
+                  <label for="fSort">Sort By</label>
+                  <input id="fSort" type="text" placeholder="Commission,Revenue-desc" />
+                </div>
+                <div data-hint="Limit results to the top N rows.">
+                  <label for="fTop">Top Rows</label>
+                  <input id="fTop" type="number" min="1" placeholder="e.g. 50" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Transactions/Leads-only group -->
+            <div id="groupTransactions" style="display:none;">
+              <div class="filters-subhead">Transactions &amp; Leads Options</div>
+              <div class="grid-controls">
+                <div data-hint="Filter only invoiced transactions using the selected dates as payment month boundaries.">
+                  <label for="fPaymentMonth">Payment Month Filter</label>
+                  <select id="fPaymentMonth">
+                    <option value="">Off (use transaction/booking date)</option>
+                    <option value="true">Invoiced payment month only</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="filters-subhead">Common Filters</div>
+            <div class="grid-controls">
+              <div data-hint="Comma-separated verticals to include: Hotel, Car, Flight.">
+                <label for="fVerticals">Verticals</label>
+                <input id="fVerticals" type="text" placeholder="Hotel,Flight,Car" />
+              </div>
+              <div data-hint="Comma-separated 2-letter user country codes, e.g. IN, US, GB.">
+                <label for="fCountries">Client Countries</label>
+                <input id="fCountries" type="text" placeholder="IN,US,GB" />
+              </div>
+              <div data-hint="Comma-separated custom tracking labels.">
+                <label for="fLabels">Labels</label>
+                <input id="fLabels" type="text" placeholder="label1,label2" />
+              </div>
+              <div data-hint="Device codes: 0=Desktop, 1=Mobile, 2=Tablet, 3=Bot, 11=Unknown.">
+                <label for="fDevices">Device Categories</label>
+                <input id="fDevices" type="text" placeholder="0,1" />
+              </div>
+            </div>
+
+            <div class="filters-subhead">More Filters</div>
+            <div class="grid-controls">
+              <div data-hint="Comma-separated 2-letter hotel country codes, e.g. US, GB, IN.">
+                <label for="fHotelCountries">Hotel Countries</label>
+                <input id="fHotelCountries" type="text" placeholder="US,GB,IN" />
+              </div>
+              <div data-hint="Comma-separated 2-letter language codes, e.g. EN, FR, DE.">
+                <label for="fLanguages">Languages</label>
+                <input id="fLanguages" type="text" placeholder="EN,FR" />
+              </div>
+              <div data-hint="Comma-separated provider codes, e.g. BKS, IAN.">
+                <label for="fProviders">Provider Codes</label>
+                <input id="fProviders" type="text" placeholder="BKS,IAN" />
+              </div>
+              <div data-hint="Commission filter: minimum value (e.g. 0.01) or inclusive range (e.g. 0.1:10).">
+                <label for="fCommission">Commission Range</label>
+                <input id="fCommission" type="text" placeholder="0.1:10" />
+              </div>
+            </div>
+
+            <div class="filters-actions">
+              <label class="checkbox-label" data-hint="Requests the latest data instead of cached results.">
+                <input type="checkbox" id="fBypassCache" />
+                <span>Force fresh data (skip cache)</span>
+              </label>
+              <button type="button" class="ghost sm" id="btnClearFilters" data-hint="Clears optional filters and deselects integration codes.">Clear Filters</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Status + Pagination Strip -->
+      <div id="statusBar" class="status-strip">
+        <span id="statusText">Ready. Select a report and click <strong>Fetch Report</strong>.</span>
+        <div class="pagination-bar" id="paginationBar" style="display:none;">
+          <span id="pageSummary"></span>
+          <button type="button" class="ghost sm" id="btnPrevPage" data-hint="Load the previous page.">← Prev</button>
+          <button type="button" class="ghost sm" id="btnNextPage" data-hint="Load the next page.">Next →</button>
+          <button type="button" class="sm" id="btnFetchAllPages" data-hint="Loads all available pages and combines them so you can view or export everything in one CSV.">Fetch All Pages</button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpis">
+        <div class="kpi rev" data-hint="Total revenue across the currently loaded rows.">
+          <div class="label">Total Revenue</div>
+          <div class="value" id="kpiRevenue">$0.00</div>
+          <div class="sub" id="kpiRevSub">Across 0 rows</div>
+        </div>
+        <div class="kpi comm" data-hint="Total commission across the currently loaded rows.">
+          <div class="label">Total Commission</div>
+          <div class="value" id="kpiCommission">$0.00</div>
+          <div class="sub" id="kpiCommSub">—</div>
+        </div>
+        <div class="kpi bk" data-hint="Total bookings across the currently loaded rows.">
+          <div class="label">Bookings</div>
+          <div class="value" id="kpiBookings">0</div>
+          <div class="sub">Confirmed / tracked</div>
+        </div>
+        <div class="kpi" data-hint="Total leads / click-outs in the currently loaded report.">
+          <div class="label">Leads</div>
+          <div class="value" id="kpiLeads">0</div>
+          <div class="sub">Click-outs</div>
+        </div>
+        <div class="kpi" data-hint="Total searches across the currently loaded rows.">
+          <div class="label">Searches</div>
+          <div class="value" id="kpiSearches">0</div>
+          <div class="sub">Search queries</div>
+        </div>
+      </div>
+
+      <!-- Results Card -->
+      <div class="card">
+        <div class="view-bar">
+          <div class="tabs">
+            <button type="button" class="active" data-tab="chartView" data-hint="View trends plotted by date.">Chart View</button>
+            <button type="button" data-tab="tableView" data-hint="Search, sort, and inspect all loaded rows.">Table View <span id="tabRowCount"></span></button>
+            <button type="button" data-tab="jsonView" data-hint="View or copy the loaded data in JSON format.">Raw JSON</button>
+          </div>
+
+          <div class="export-actions">
+            <button type="button" class="success" id="btnDownloadCsv" disabled data-hint="Download the currently loaded rows as a CSV file.">⬇ Download CSV</button>
+            <button type="button" class="ghost" id="btnDownloadApiCsv" disabled data-hint="Download CSV directly from the reporting service.">Export Raw CSV</button>
+          </div>
+        </div>
+
+        <!-- Chart View -->
+        <div id="chartView">
+          <div class="chart-controls">
+            <div class="segmented" id="chartMetricGroup">
+              <button type="button" class="active" data-metric="money" data-hint="Plot Revenue and Commission ($) by date.">Revenue &amp; Commission</button>
+              <button type="button" data-metric="bookings" data-hint="Plot Bookings count by date.">Bookings</button>
+              <button type="button" data-metric="leads" data-hint="Plot Leads / click-outs count by date.">Leads</button>
+              <button type="button" data-metric="searches" data-hint="Plot Searches count by date.">Searches</button>
+            </div>
+            <div class="segmented" id="chartTypeGroup">
+              <button type="button" class="active" data-type="line" data-hint="Display as a line chart.">Line</button>
+              <button type="button" data-type="bar" data-hint="Display as a bar chart.">Bar</button>
+            </div>
+          </div>
+          <div id="chartEmpty" class="empty-state">
+            <strong>No chart data yet</strong>
+            Choose your report and date range above, then click <b>Fetch Report</b>.
+          </div>
+          <div class="chart-wrap" id="chartWrap" style="display:none;"><canvas id="dateChart"></canvas></div>
+        </div>
+
+        <!-- Table View -->
+        <div id="tableView" style="display:none;">
+          <div class="table-toolbar">
+            <input id="tableSearch" class="table-search" type="search" placeholder="Search rows (country, label, hotel, date...)" data-hint="Filter loaded rows instantly without fetching again." />
+            <div style="display:flex; gap:10px; align-items:center;">
+              <span class="table-meta" id="tableMeta">0 rows</span>
+              <button type="button" class="ghost sm" id="btnDownloadFilteredCsv" style="display:none;" data-hint="Download only the rows matching your search.">⬇ Export Filtered CSV</button>
+            </div>
+          </div>
+          <div id="tableEmpty" class="empty-state">
+            <strong>No rows loaded yet</strong>
+            Click <b>Fetch Report</b> to load data into the table.
+          </div>
+          <div class="table-wrap" id="tableWrap" style="display:none;">
+            <table id="dataTable"><thead></thead><tbody></tbody></table>
+          </div>
+        </div>
+
+        <!-- Raw JSON View -->
+        <div id="jsonView" style="display:none;">
+          <div class="json-toolbar">
+            <span id="jsonMeta">No data loaded yet.</span>
+            <button type="button" class="ghost sm" id="btnCopyJson" disabled data-hint="Copy the JSON data to your clipboard.">Copy JSON</button>
+          </div>
+          <pre id="rawJson">No data loaded yet.</pre>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="floatingTip" role="tooltip"></div>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    const SESSION_KEY = 'report_dashboard_session';
+    const SESSION_TTL_MS = 2 * 60 * 60 * 1000; // 2 hours
+    const DEFAULT_INTEGRATION_CODES = ['kan_235981_590725', 'kan_235981_592713'];
+
+    const ENDPOINT_INFO = {
+      '/api/performance': {
+        label: 'Performance Summary',
+        desc: 'Aggregated metrics (revenue, commission, bookings, leads, searches, visits) grouped by your chosen fields.',
+        group: 'performance'
+      },
+      '/api/searches': {
+        label: 'Search Counts',
+        desc: 'Aggregated search counts by date, vertical, device, locale, and tracking details. Use "Export Raw CSV" for a full unpaginated export.',
+        group: 'common'
+      },
+      '/api/transactions': {
+        label: 'All Transactions',
+        desc: 'Detailed leads and bookings with core fields. Choose Flights, Hotels, or Cars for additional vertical details.',
+        group: 'transactions'
+      },
+      '/api/transactions/Flights': {
+        label: 'Transactions — Flights',
+        desc: 'Detailed flight leads and bookings including flight-specific columns.',
+        group: 'transactions'
+      },
+      '/api/transactions/Hotels': {
+        label: 'Transactions — Hotels',
+        desc: 'Detailed hotel leads and bookings including hotel-specific columns.',
+        group: 'transactions'
+      },
+      '/api/transactions/Cars': {
+        label: 'Transactions — Cars',
+        desc: 'Detailed car rental leads and bookings including pickup and drop-off details.',
+        group: 'transactions'
+      },
+      '/api/transactions/leads': {
+        label: 'All Leads',
+        desc: 'Click-out / lead records only. Revenue and commission are typically $0 on lead reports.',
+        group: 'transactions'
+      },
+      '/api/transactions/leads/Flights': {
+        label: 'Leads — Flights',
+        desc: 'Flight click-out / lead records only. Revenue and commission are typically $0 here.',
+        group: 'transactions'
+      },
+      '/api/transactions/leads/Hotels': {
+        label: 'Leads — Hotels',
+        desc: 'Hotel click-out / lead records only. Revenue and commission are typically $0 here.',
+        group: 'transactions'
+      },
+      '/api/transactions/leads/Cars': {
+        label: 'Leads — Cars',
+        desc: 'Car rental click-out / lead records only. Revenue and commission are typically $0 here.',
+        group: 'transactions'
+      }
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    // Session & App State
+    let activeSession = null; // { url, key, expiresAt }
+    let sessionInterval = null;
+    let expiryTimeout = null;
+    let chartInstance = null;
+    let lastRows = [];
+    let lastFlatRows = [];
+    let lastCols = [];
+    let lastEndpoint = '';
+    let lastStartDate = '';
+    let lastEndDate = '';
+    let lastPagination = null;
+    let sortState = { col: null, dir: 'asc' };
+    let chartMetric = 'money';
+    let chartType = 'line';
+    let isFetching = false;
+    let toastTimer = null;
+
+    // Integration Codes State (empty selection by default)
+    let customIntegrationCodes = [];
+    let selectedIntegrationCodes = new Set();
+
+    // ------------------------------------------------------------------
+    // Toast & Floating Tooltip
+    // ------------------------------------------------------------------
+    function showToast(msg, isErr = false) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.className = 'toast show' + (isErr ? ' err' : '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    const tipEl = $('floatingTip');
+    function hideTip() { tipEl.classList.remove('show'); }
+    document.addEventListener('mousemove', (e) => {
+      const target = e.target.closest('[data-hint]');
+      if (!target) { hideTip(); return; }
+      const text = target.getAttribute('data-hint');
+      if (!text) { hideTip(); return; }
+      tipEl.textContent = text;
+      tipEl.classList.add('show');
+      const rect = tipEl.getBoundingClientRect();
+      let left = e.clientX + 14;
+      let top = e.clientY + 14;
+      if (left + rect.width > window.innerWidth - 12) left = e.clientX - rect.width - 12;
+      if (top + rect.height > window.innerHeight - 12) top = e.clientY - rect.height - 12;
+      tipEl.style.left = Math.max(8, left) + 'px';
+      tipEl.style.top = Math.max(8, top) + 'px';
+    });
+    document.addEventListener('scroll', hideTip, true);
+    document.addEventListener('click', hideTip);
+
+    // ------------------------------------------------------------------
+    // Session Management (2-hour automatic expiry)
+    // ------------------------------------------------------------------
+    function loadStoredSession() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.url || !parsed.key || !parsed.expiresAt) {
+          localStorage.removeItem(SESSION_KEY);
+          return null;
+        }
+        if (Date.now() >= Number(parsed.expiresAt)) {
+          localStorage.removeItem(SESSION_KEY);
+          return { expired: true };
+        }
+        return parsed;
+      } catch {
+        localStorage.removeItem(SESSION_KEY);
+        return null;
+      }
+    }
+
+    function saveSession(url, key) {
+      const session = {
+        url: url.trim().replace(/\/$/, ''),
+        key: key.trim(),
+        expiresAt: Date.now() + SESSION_TTL_MS
+      };
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      activeSession = session;
+      return session;
+    }
+
+    function stopSessionTimers() {
+      if (sessionInterval) { clearInterval(sessionInterval); sessionInterval = null; }
+      if (expiryTimeout) { clearTimeout(expiryTimeout); expiryTimeout = null; }
+    }
+
+    function formatRemaining(ms) {
+      const totalMins = Math.max(0, Math.ceil(ms / 60000));
+      const h = Math.floor(totalMins / 60);
+      const m = totalMins % 60;
+      if (h > 0) return `${h}h ${String(m).padStart(2, '0')}m`;
+      return `${m}m`;
+    }
+
+    function updateSessionPill() {
+      if (!activeSession) return;
+      const remaining = activeSession.expiresAt - Date.now();
+      if (remaining <= 0) {
+        endSession('Your session expired after 2 hours. Please sign in again.');
+        return;
+      }
+      const pill = $('sessionPill');
+      pill.classList.toggle('warn', remaining <= 10 * 60 * 1000 && remaining > 0);
+      pill.classList.remove('err');
+      $('sessionLabel').textContent = `Session: ${formatRemaining(remaining)}`;
+    }
+
+    function startSessionTimers() {
+      stopSessionTimers();
+      if (!activeSession) return;
+      updateSessionPill();
+      const remaining = activeSession.expiresAt - Date.now();
+      expiryTimeout = setTimeout(() => {
+        endSession('Your session expired after 2 hours. Please sign in again.');
+      }, Math.max(0, remaining));
+      sessionInterval = setInterval(updateSessionPill, 30000);
+    }
+
+    function resetDashboardState() {
+      lastRows = [];
+      lastFlatRows = [];
+      lastCols = [];
+      lastEndpoint = '';
+      lastStartDate = '';
+      lastEndDate = '';
+      lastPagination = null;
+      sortState = { col: null, dir: 'asc' };
+
+      if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
+      $('chartEmpty').innerHTML = '<strong>No chart data yet</strong>Choose your report and date range above, then click <b>Fetch Report</b>.';
+      $('chartEmpty').style.display = 'block';
+      $('chartWrap').style.display = 'none';
+      $('tableEmpty').style.display = 'block';
+      $('tableWrap').style.display = 'none';
+      $('tableSearch').value = '';
+      $('tableMeta').textContent = '0 rows';
+      $('tabRowCount').textContent = '';
+      $('btnDownloadFilteredCsv').style.display = 'none';
+      $('rawJson').textContent = 'No data loaded yet.';
+      $('jsonMeta').textContent = 'No data loaded yet.';
+      $('btnDownloadCsv').disabled = true;
+      $('btnDownloadApiCsv').disabled = true;
+      $('btnCopyJson').disabled = true;
+      $('paginationBar').style.display = 'none';
+
+      $('kpiRevenue').textContent = '$0.00';
+      $('kpiCommission').textContent = '$0.00';
+      $('kpiRevSub').textContent = 'Across 0 rows';
+      $('kpiCommSub').textContent = '—';
+      $('kpiBookings').textContent = '0';
+      $('kpiLeads').textContent = '0';
+      $('kpiSearches').textContent = '0';
+      setStatus('Ready. Select a report and click <strong>Fetch Report</strong>.');
+
+      resetFiltersToDefault();
+    }
+
+    function showLoginView(noticeMsg = '', errorMsg = '') {
+      $('appView').style.display = 'none';
+      $('loginView').style.display = 'flex';
+      $('loginUrl').value = '';
+      $('loginKey').value = '';
+      $('loginKey').type = 'password';
+      $('btnToggleLoginKey').textContent = 'Show';
+
+      const n = $('loginNotice');
+      const e = $('loginError');
+      n.textContent = noticeMsg;
+      n.classList.toggle('show', Boolean(noticeMsg));
+      e.textContent = errorMsg;
+      e.classList.toggle('show', Boolean(errorMsg));
+    }
+
+    function showAppView() {
+      $('loginView').style.display = 'none';
+      $('appView').style.display = 'block';
+      $('btnDownloadApiCsv').disabled = false;
+      startSessionTimers();
+    }
+
+    function endSession(noticeMsg = '') {
+      stopSessionTimers();
+      activeSession = null;
+      localStorage.removeItem(SESSION_KEY);
+      resetDashboardState();
+      showLoginView(noticeMsg);
+    }
+
+    function ensureValidSession() {
+      if (!activeSession || Date.now() >= activeSession.expiresAt) {
+        endSession('Your session expired after 2 hours. Please sign in again.');
+        return false;
+      }
+      return true;
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && activeSession) ensureValidSession();
+    });
+    window.addEventListener('focus', () => {
+      if (activeSession) ensureValidSession();
+    });
+
+    $('btnToggleLoginKey').onclick = () => {
+      const inp = $('loginKey');
+      const showing = inp.type === 'text';
+      inp.type = showing ? 'password' : 'text';
+      $('btnToggleLoginKey').textContent = showing ? 'Show' : 'Hide';
+    };
+
+    $('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const url = $('loginUrl').value.trim().replace(/\/$/, '');
+      const key = $('loginKey').value.trim();
+      const errEl = $('loginError');
+      const noticeEl = $('loginNotice');
+      errEl.classList.remove('show');
+      noticeEl.classList.remove('show');
+
+      if (!/^https?:\/\/.+/i.test(url)) {
+        errEl.textContent = 'Please enter a valid Server URL starting with https:// or http://.';
+        errEl.classList.add('show');
+        return;
+      }
+      if (!key) {
+        errEl.textContent = 'Please enter your access key.';
+        errEl.classList.add('show');
+        return;
+      }
+
+      const btn = $('btnLogin');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span><span>Signing in…</span>';
+
+      try {
+        const res = await fetch(`${url}/api/ping`, {
+          headers: { 'x-proxy-key': key, 'Accept': 'application/json' }
+        });
+        if (res.status === 401 || res.status === 403) {
+          throw new Error('Invalid access key. Please check and try again.');
+        }
+        if (!res.ok) {
+          throw new Error(`Unable to sign in (HTTP ${res.status}). Please verify the Server URL.`);
+        }
+        saveSession(url, key);
+        $('loginUrl').value = '';
+        $('loginKey').value = '';
+        showAppView();
+        setStatus('Signed in and connected. Select a report and click <strong>Fetch Report</strong>.', 'ok');
+        showToast('Signed in successfully.');
+      } catch (err) {
+        const msg = (err.message || '').includes('Failed to fetch')
+          ? 'Unable to reach the server. Please check the Server URL and try again.'
+          : (err.message || 'Sign-in failed. Please try again.');
+        errEl.textContent = msg;
+        errEl.classList.add('show');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sign In';
+      }
+    });
+
+    $('btnLogout').onclick = () => endSession('You have been signed out.');
+
+    // ------------------------------------------------------------------
+    // Integration Codes Multi-Select & Custom Add
+    // ------------------------------------------------------------------
+    function renderIntegrationChips() {
+      const container = $('integrationChips');
+      const allCodes = [...DEFAULT_INTEGRATION_CODES, ...customIntegrationCodes];
+
+      container.innerHTML = allCodes.map((code) => {
+        const isSelected = selectedIntegrationCodes.has(code);
+        const isCustom = !DEFAULT_INTEGRATION_CODES.includes(code);
+        return `
+          <span class="int-chip${isSelected ? ' selected' : ''}" data-code="${escapeHtml(code)}" role="button" tabindex="0" aria-pressed="${isSelected}">
+            <span class="check">${isSelected ? '✓' : '+'}</span>
+            <span>${escapeHtml(code)}</span>
+            ${isCustom ? `<span class="remove" data-remove="${escapeHtml(code)}" title="Remove">×</span>` : ''}
+          </span>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.int-chip').forEach((chip) => {
+        const toggle = () => {
+          const code = chip.dataset.code;
+          if (selectedIntegrationCodes.has(code)) selectedIntegrationCodes.delete(code);
+          else selectedIntegrationCodes.add(code);
+          renderIntegrationChips();
+          updateActiveFilterCount();
+        };
+        chip.onclick = (e) => {
+          const rem = e.target.closest('[data-remove]');
+          if (rem) {
+            e.stopPropagation();
+            const code = rem.dataset.remove;
+            selectedIntegrationCodes.delete(code);
+            customIntegrationCodes = customIntegrationCodes.filter((c) => c !== code);
+            renderIntegrationChips();
+            updateActiveFilterCount();
+            return;
+          }
+          toggle();
+        };
+        chip.onkeydown = (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggle();
+          }
+        };
+      });
+
+      const count = selectedIntegrationCodes.size;
+      $('integrationStatus').textContent = count === 0
+        ? 'None selected (all included)'
+        : `${count} selected`;
+    }
+
+    function addCustomIntegrationCode() {
+      const inp = $('customIntegrationInput');
+      const raw = inp.value.trim();
+      if (!raw) return;
+
+      const codes = raw.split(',').map((c) => c.trim()).filter(Boolean);
+      let added = 0;
+      for (const code of codes) {
+        if (!DEFAULT_INTEGRATION_CODES.includes(code) && !customIntegrationCodes.includes(code)) {
+          customIntegrationCodes.push(code);
+        }
+        selectedIntegrationCodes.add(code);
+        added++;
+      }
+      inp.value = '';
+      renderIntegrationChips();
+      updateActiveFilterCount();
+      if (added) showToast(`Added integration code${added > 1 ? 's' : ''}.`);
+    }
+
+    $('btnAddIntegration').onclick = addCustomIntegrationCode;
+    $('customIntegrationInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addCustomIntegrationCode();
+      }
+    });
+
+    // ------------------------------------------------------------------
+    // Local Date Helpers
+    // ------------------------------------------------------------------
+    function fmtDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getLagEndDate() {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() - 2);
+      return d;
+    }
+
+    function initDateBounds() {
+      const maxDate = fmtDate(getLagEndDate());
+      $('startDate').max = maxDate;
+      $('endDate').max = maxDate;
+      $('lagNote').textContent = `Latest available: ${maxDate}`;
+    }
+
+    function markActivePreset(activeName) {
+      document.querySelectorAll('.presets button').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.preset === activeName);
+      });
+    }
+
+    function applyPreset(name) {
+      const end = getLagEndDate();
+      let start = new Date(end);
+      let finalEnd = new Date(end);
+
+      if (name === 'mtd') {
+        start = new Date(end.getFullYear(), end.getMonth(), 1);
+      } else if (name === 'lastMonth') {
+        start = new Date(end.getFullYear(), end.getMonth() - 1, 1);
+        finalEnd = new Date(end.getFullYear(), end.getMonth(), 0);
+      } else {
+        const days = Number(name) || 14;
+        start.setDate(end.getDate() - (days - 1));
+      }
+
+      $('startDate').value = fmtDate(start);
+      $('endDate').value = fmtDate(finalEnd);
+      markActivePreset(String(name));
+    }
+
+    initDateBounds();
+    applyPreset('14');
+
+    document.querySelectorAll('.presets button').forEach((btn) => {
+      btn.onclick = () => applyPreset(btn.dataset.preset);
+    });
+    $('startDate').addEventListener('change', () => markActivePreset(''));
+    $('endDate').addEventListener('change', () => markActivePreset(''));
+
+    // ------------------------------------------------------------------
+    // Endpoint UI & Filter Tracking
+    // ------------------------------------------------------------------
+    function updateEndpointUI() {
+      const ep = $('endpoint').value;
+      const info = ENDPOINT_INFO[ep] || { label: ep, desc: '', group: 'common' };
+      $('endpointNote').textContent = info.desc;
+      $('groupPerformance').style.display = info.group === 'performance' ? 'block' : 'none';
+      $('groupTransactions').style.display = info.group === 'transactions' ? 'block' : 'none';
+      updateActiveFilterCount();
+    }
+
+    const filterInputIds = [
+      'fAggregateBy', 'fSort', 'fTop', 'fPaymentMonth',
+      'fVerticals', 'fCountries', 'fLabels', 'fDevices',
+      'fHotelCountries', 'fLanguages', 'fProviders', 'fCommission'
+    ];
+
+    function updateActiveFilterCount() {
+      const ep = $('endpoint').value;
+      let count = 0;
+      const check = (id) => { if ($(id).value.trim() !== '') count++; };
+      if (ep === '/api/performance') { check('fAggregateBy'); check('fSort'); check('fTop'); }
+      if (ep.includes('/transactions')) { check('fPaymentMonth'); }
+      ['fVerticals', 'fCountries', 'fLabels', 'fDevices', 'fHotelCountries', 'fLanguages', 'fProviders', 'fCommission'].forEach(check);
+      if (selectedIntegrationCodes.size > 0) count++;
+      if ($('fBypassCache').checked) count++;
+      const badge = $('filterCount');
+      badge.textContent = `${count} active`;
+      badge.classList.toggle('show', count > 0);
+    }
+
+    function resetFiltersToDefault() {
+      filterInputIds.forEach((id) => {
+        if (id === 'fAggregateBy') $(id).value = 'Date,VerticalCode';
+        else $(id).value = '';
+      });
+      $('fBypassCache').checked = false;
+      $('customIntegrationInput').value = '';
+      selectedIntegrationCodes.clear();
+      customIntegrationCodes = [];
+      renderIntegrationChips();
+      updateActiveFilterCount();
+    }
+
+    $('endpoint').addEventListener('change', () => {
+      $('page').value = '1';
+      updateEndpointUI();
+    });
+    filterInputIds.forEach((id) => $(id).addEventListener('input', updateActiveFilterCount));
+    filterInputIds.forEach((id) => $(id).addEventListener('change', updateActiveFilterCount));
+    $('fBypassCache').addEventListener('change', updateActiveFilterCount);
+
+    document.querySelectorAll('.chip[data-agg]').forEach((chip) => {
+      chip.onclick = () => {
+        $('fAggregateBy').value = chip.dataset.agg;
+        updateActiveFilterCount();
+      };
+    });
+
+    $('btnClearFilters').onclick = () => {
+      resetFiltersToDefault();
+      showToast('Filters cleared.');
+    };
+
+    renderIntegrationChips();
+    updateEndpointUI();
+
+    // ------------------------------------------------------------------
+    // Tabs & Chart Switches
+    // ------------------------------------------------------------------
+    document.querySelectorAll('.tabs button').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tabs button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        ['chartView', 'tableView', 'jsonView'].forEach((id) => {
+          $(id).style.display = btn.dataset.tab === id ? 'block' : 'none';
+        });
+      };
+    });
+
+    document.querySelectorAll('#chartMetricGroup button').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('#chartMetricGroup button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        chartMetric = btn.dataset.metric;
+        renderChart();
+      };
+    });
+
+    document.querySelectorAll('#chartTypeGroup button').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('#chartTypeGroup button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        chartType = btn.dataset.type;
+        renderChart();
+      };
+    });
+
+    // ------------------------------------------------------------------
+    // Helpers
+    // ------------------------------------------------------------------
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function reportLabel(ep) {
+      return (ENDPOINT_INFO[ep] && ENDPOINT_INFO[ep].label) || ep;
+    }
+
+    function setStatus(htmlOrText, tone = '') {
+      const strip = $('statusBar');
+      strip.className = 'status-strip' + (tone ? ' ' + tone : '');
+      $('statusText').innerHTML = htmlOrText;
+    }
+
+    function getNumField(row, keys) {
+      if (!row || typeof row !== 'object') return 0;
+      const lowerMap = {};
+      for (const [k, v] of Object.entries(row)) {
+        lowerMap[k.toLowerCase().replace(/[^a-z0-9]/g, '')] = v;
+      }
+      for (const k of keys) {
+        const clean = k.toLowerCase().replace(/[^a-z0-9]/g, '');
+        const raw = lowerMap[clean];
+        if (raw !== undefined && raw !== null && raw !== '') {
+          const n = Number(raw);
+          if (!Number.isNaN(n)) return n;
+        }
+      }
+      return 0;
+    }
+
+    function getDateKey(row) {
+      const raw = row.date || row.Date || row.bookingDate || row.BookingDate || row.transactionDate || row.TransactionDate || '';
+      if (!raw) return 'Unknown';
+      return String(raw).slice(0, 10);
+    }
+
+    function flattenRow(obj, prefix = '') {
+      const out = {};
+      for (const [k, v] of Object.entries(obj || {})) {
+        const key = prefix ? `${prefix}_${k}` : k;
+        if (v && typeof v === 'object' && !Array.isArray(v)) {
+          Object.assign(out, flattenRow(v, key));
+        } else if (Array.isArray(v)) {
+          out[key] = JSON.stringify(v);
+        } else {
+          out[key] = v;
+        }
+      }
+      return out;
+    }
+
+    function parsePagination(headerVal) {
+      if (!headerVal) return null;
+      try { return JSON.parse(headerVal); } catch { return null; }
+    }
+
+    function buildQueryParams(overridePage, includePaging = true) {
+      const endpoint = $('endpoint').value;
+      const params = new URLSearchParams();
+      params.set('startDate', $('startDate').value);
+      params.set('endDate', $('endDate').value);
+
+      if (includePaging) {
+        params.set('pageSize', $('pageSize').value || '200');
+        params.set('page', String(overridePage || $('page').value || '1'));
+      }
+
+      if (endpoint === '/api/performance') {
+        if ($('fAggregateBy').value.trim()) params.set('aggregateBy', $('fAggregateBy').value.trim());
+        if ($('fSort').value.trim()) params.set('sort', $('fSort').value.trim());
+        if ($('fTop').value.trim()) params.set('top', $('fTop').value.trim());
+        if ($('fHotelCountries').value.trim()) params.set('hotelCountryCodes', $('fHotelCountries').value.trim());
+      } else {
+        if (endpoint.includes('/transactions') && $('fPaymentMonth').value) {
+          params.set('filterByPaymentMonth', $('fPaymentMonth').value);
+        }
+        if ($('fHotelCountries').value.trim()) params.set('hotelCountries', $('fHotelCountries').value.trim());
+      }
+
+      if ($('fVerticals').value.trim()) params.set('verticals', $('fVerticals').value.trim());
+      if ($('fCountries').value.trim()) params.set('clientCountries', $('fCountries').value.trim());
+      if ($('fLabels').value.trim()) params.set('labels', $('fLabels').value.trim());
+      if ($('fDevices').value.trim()) params.set('deviceCategories', $('fDevices').value.trim());
+      if ($('fLanguages').value.trim()) params.set('languages', $('fLanguages').value.trim());
+      if ($('fProviders').value.trim()) params.set('providerCodes', $('fProviders').value.trim());
+      if ($('fCommission').value.trim()) params.set('commission', $('fCommission').value.trim());
+      if (selectedIntegrationCodes.size > 0) {
+        params.set('integrationCodes', [...selectedIntegrationCodes].join(','));
+      }
+      if ($('fBypassCache').checked) params.set('IsCacheEnabled', 'false');
+
+      return params;
+    }
+
+    function friendlyError(err) {
+      const msg = err.message || String(err);
+      if (msg.includes('HTTP 401')) return 'Access denied. Please sign in again with a valid access key.';
+      if (msg.includes('Failed to fetch')) return 'Unable to reach the server. Please check your connection and try again.';
+      return msg;
+    }
+
+    function setFetchingState(active, label = 'Fetch Report') {
+      isFetching = active;
+      $('btnFetch').disabled = active;
+      $('btnPrevPage').disabled = active || !lastPagination || (lastPagination.CurrentPage <= 1);
+      $('btnNextPage').disabled = active || !lastPagination || (lastPagination.CurrentPage >= lastPagination.TotalPages);
+      $('btnFetchAllPages').disabled = active || !lastPagination || (lastPagination.TotalPages <= 1);
+      if (active) {
+        $('btnFetch').innerHTML = `<span class="spinner"></span><span>${escapeHtml(label)}</span>`;
+      } else {
+        $('btnFetch').innerHTML = `<span id="fetchBtnText">Fetch Report</span>`;
+      }
+    }
+
+    async function callApi(pathWithQuery, accept = 'application/json') {
+      if (!ensureValidSession()) {
+        throw new Error('Your session has expired. Please sign in again.');
+      }
+      const headers = { 'x-proxy-key': activeSession.key, 'Accept': accept };
+      if ($('fBypassCache').checked) headers['cache-control'] = 'no-store';
+      const res = await fetch(`${activeSession.url}${pathWithQuery}`, { headers });
+      const text = await res.text();
+      if (res.status === 401) {
+        endSession('Your session is no longer valid. Please sign in again.');
+        throw new Error('Access denied.');
+      }
+      if (!res.ok) throw new Error(`Request failed (HTTP ${res.status}).`);
+      if (accept === 'text/csv') {
+        return { csvText: text, pagination: parsePagination(res.headers.get('X-Pagination')) };
+      }
+      let data = null;
+      try { data = text ? JSON.parse(text) : []; } catch {
+        throw new Error('Received an unexpected response from the server.');
+      }
+      return { data, pagination: parsePagination(res.headers.get('X-Pagination')) };
+    }
+
+    // ------------------------------------------------------------------
+    // Connection Check & Fetch Actions
+    // ------------------------------------------------------------------
+    $('btnPing').onclick = async () => {
+      if (!ensureValidSession()) return;
+      try {
+        setStatus('Checking server connection…');
+        const t0 = performance.now();
+        await callApi('/api/ping');
+        const ms = Math.round(performance.now() - t0);
+        setStatus(`Server is online (${ms}ms).`, 'ok');
+        showToast(`Connected (${ms}ms).`);
+      } catch (e) {
+        setStatus(escapeHtml(friendlyError(e)), 'err');
+      }
+    };
+
+    function validateDates() {
+      const s = $('startDate').value;
+      const e = $('endDate').value;
+      if (!s || !e) {
+        setStatus('Please select both a Start Date and an End Date.', 'err');
+        return false;
+      }
+      if (s > e) {
+        setStatus('Start Date cannot be after End Date.', 'err');
+        return false;
+      }
+      return true;
+    }
+
+    async function fetchReport(pageOverride) {
+      if (isFetching || !ensureValidSession() || !validateDates()) return;
+      const endpoint = $('endpoint').value;
+      if (pageOverride) $('page').value = String(pageOverride);
+      const params = buildQueryParams(pageOverride);
+
+      try {
+        setFetchingState(true, 'Fetching…');
+        setStatus(`Loading <strong>${escapeHtml(reportLabel(endpoint))}</strong> (page ${escapeHtml($('page').value)})…`);
+        const t0 = performance.now();
+        const { data, pagination } = await callApi(`${endpoint}?${params.toString()}`);
+        const elapsed = ((performance.now() - t0) / 1000).toFixed(2);
+        const rows = Array.isArray(data) ? data : (data ? [data] : []);
+
+        lastEndpoint = endpoint;
+        lastStartDate = $('startDate').value;
+        lastEndDate = $('endDate').value;
+        lastPagination = pagination;
+
+        applyData(rows, endpoint, pagination, `Loaded <strong>${rows.length.toLocaleString()}</strong> row${rows.length === 1 ? '' : 's'} from <strong>${escapeHtml(reportLabel(endpoint))}</strong> in ${elapsed}s.`);
+      } catch (e) {
+        if (activeSession) setStatus(escapeHtml(friendlyError(e)), 'err');
+      } finally {
+        setFetchingState(false);
+      }
+    }
+
+    async function fetchAllPages() {
+      if (isFetching || !ensureValidSession() || !validateDates()) return;
+      const endpoint = $('endpoint').value;
+      const maxPages = lastPagination?.TotalPages || 1;
+      if (maxPages > 30) {
+        const ok = confirm(`This report has ${maxPages} pages. Loading all of them may take a while. Continue?`);
+        if (!ok) return;
+      }
+
+      try {
+        setFetchingState(true, `Page 1/${maxPages}…`);
+        let allRows = [];
+        let page = 1;
+        let totalPages = 1;
+        let latestMeta = null;
+        const t0 = performance.now();
+
+        while (page <= totalPages) {
+          setFetchingState(true, `Page ${page}/${totalPages}…`);
+          setStatus(`Loading all pages of <strong>${escapeHtml(reportLabel(endpoint))}</strong> — page ${page} of ${totalPages}…`);
+          const params = buildQueryParams(page);
+          const { data, pagination } = await callApi(`${endpoint}?${params.toString()}`);
+          const rows = Array.isArray(data) ? data : (data ? [data] : []);
+          allRows = allRows.concat(rows);
+          if (pagination) {
+            latestMeta = pagination;
+            totalPages = pagination.TotalPages || 1;
+          } else {
+            break;
+          }
+          page++;
+        }
+
+        const elapsed = ((performance.now() - t0) / 1000).toFixed(2);
+        lastEndpoint = endpoint;
+        lastStartDate = $('startDate').value;
+        lastEndDate = $('endDate').value;
+        lastPagination = latestMeta ? { ...latestMeta, CurrentPage: 1, TotalPages: 1, AllPagesLoaded: true } : null;
+
+        applyData(allRows, endpoint, lastPagination, `Loaded <strong>all ${allRows.length.toLocaleString()}</strong> rows across ${totalPages} page${totalPages === 1 ? '' : 's'} from <strong>${escapeHtml(reportLabel(endpoint))}</strong> in ${elapsed}s.`);
+        showToast(`Loaded all ${allRows.length.toLocaleString()} rows.`);
+      } catch (e) {
+        if (activeSession) setStatus(escapeHtml(friendlyError(e)), 'err');
+      } finally {
+        setFetchingState(false);
+      }
+    }
+
+    $('btnFetch').onclick = () => fetchReport();
+    $('btnPrevPage').onclick = () => {
+      if (lastPagination && lastPagination.CurrentPage > 1) fetchReport(lastPagination.CurrentPage - 1);
+    };
+    $('btnNextPage').onclick = () => {
+      if (lastPagination && lastPagination.CurrentPage < lastPagination.TotalPages) fetchReport(lastPagination.CurrentPage + 1);
+    };
+    $('btnFetchAllPages').onclick = fetchAllPages;
+
+    // ------------------------------------------------------------------
+    // Rendering: KPIs, Chart, Table, JSON
+    // ------------------------------------------------------------------
+    function applyData(rows, endpoint, pagination, statusHtml) {
+      lastRows = rows;
+      lastFlatRows = rows.map((r) => flattenRow(r));
+      lastCols = [...new Set(lastFlatRows.flatMap(Object.keys))];
+      sortState = { col: null, dir: 'asc' };
+
+      const hasData = rows.length > 0;
+      $('btnDownloadCsv').disabled = !hasData;
+      $('btnDownloadApiCsv').disabled = !activeSession;
+      $('btnCopyJson').disabled = !hasData;
+      $('tabRowCount').textContent = hasData ? `(${rows.length.toLocaleString()})` : '';
+
+      let totalRev = 0, totalComm = 0, totalBookings = 0, totalLeads = 0, totalSearches = 0;
+      for (const r of rows) {
+        totalRev += getNumField(r, ['revenue', 'Revenue', 'localisedBookingValue']);
+        totalComm += getNumField(r, ['commission', 'Commission']);
+        totalBookings += getNumField(r, ['bookings', 'Bookings']);
+        totalLeads += getNumField(r, ['leads', 'Leads']);
+        totalSearches += getNumField(r, ['searches', 'Searches']);
+      }
+      if (totalLeads === 0 && endpoint.includes('/leads')) totalLeads = rows.length;
+
+      $('kpiRevenue').textContent = '$' + totalRev.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      $('kpiCommission').textContent = '$' + totalComm.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      $('kpiRevSub').textContent = `Across ${rows.length.toLocaleString()} row${rows.length === 1 ? '' : 's'}`;
+      $('kpiCommSub').textContent = totalRev > 0 ? `${((totalComm / totalRev) * 100).toFixed(1)}% of revenue` : (endpoint.includes('/leads') || endpoint === '/api/searches' ? 'N/A for this report' : '—');
+      $('kpiBookings').textContent = totalBookings.toLocaleString();
+      $('kpiLeads').textContent = totalLeads.toLocaleString();
+      $('kpiSearches').textContent = totalSearches.toLocaleString();
+
+      const pBar = $('paginationBar');
+      if (pagination && !pagination.AllPagesLoaded) {
+        const cur = pagination.CurrentPage || 1;
+        const tot = pagination.TotalPages || 1;
+        const items = pagination.TotalFilteredItems ?? pagination.TotalItems ?? rows.length;
+        $('pageSummary').textContent = `Page ${cur} of ${tot} · ${Number(items).toLocaleString()} total`;
+        $('btnPrevPage').style.display = tot > 1 ? 'inline-flex' : 'none';
+        $('btnNextPage').style.display = tot > 1 ? 'inline-flex' : 'none';
+        $('btnFetchAllPages').style.display = tot > 1 ? 'inline-flex' : 'none';
+        pBar.style.display = 'flex';
+      } else {
+        pBar.style.display = 'none';
+      }
+
+      $('rawJson').textContent = JSON.stringify(rows, null, 2);
+      $('jsonMeta').textContent = `${rows.length.toLocaleString()} row${rows.length === 1 ? '' : 's'} · ${(JSON.stringify(rows).length / 1024).toFixed(1)} KB`;
+
+      if (endpoint.includes('/leads') && chartMetric === 'money') {
+        selectChartMetric('leads');
+      } else if (endpoint === '/api/searches' && chartMetric === 'money') {
+        selectChartMetric('searches');
+      } else if (endpoint === '/api/performance' && totalRev === 0 && totalComm === 0 && totalSearches > 0 && chartMetric === 'money') {
+        selectChartMetric('searches');
+      } else {
+        renderChart();
+      }
+
+      renderTable();
+      setStatus(statusHtml, 'ok');
+    }
+
+    function selectChartMetric(metric) {
+      chartMetric = metric;
+      document.querySelectorAll('#chartMetricGroup button').forEach((b) => {
+        b.classList.toggle('active', b.dataset.metric === metric);
+      });
+      renderChart();
+    }
+
+    function renderChart() {
+      const empty = $('chartEmpty');
+      const wrap = $('chartWrap');
+      if (!lastRows.length) {
+        empty.style.display = 'block';
+        wrap.style.display = 'none';
+        if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
+        return;
+      }
+
+      const byDate = {};
+      for (const r of lastRows) {
+        const d = getDateKey(r);
+        if (!byDate[d]) byDate[d] = { rev: 0, comm: 0, bookings: 0, leads: 0, searches: 0 };
+        byDate[d].rev += getNumField(r, ['revenue', 'Revenue', 'localisedBookingValue']);
+        byDate[d].comm += getNumField(r, ['commission', 'Commission']);
+        byDate[d].bookings += getNumField(r, ['bookings', 'Bookings']);
+        const ld = getNumField(r, ['leads', 'Leads']);
+        byDate[d].leads += (ld === 0 && lastEndpoint.includes('/leads')) ? 1 : ld;
+        byDate[d].searches += getNumField(r, ['searches', 'Searches']);
+      }
+
+      const labels = Object.keys(byDate).sort();
+      if (labels.length === 1 && labels[0] === 'Unknown') {
+        empty.innerHTML = '<strong>No date column available in this report</strong>Include <b>Date</b> under Group By or inspect the data in <b>Table View</b>.';
+        empty.style.display = 'block';
+        wrap.style.display = 'none';
+        if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
+        return;
+      }
+
+      empty.style.display = 'none';
+      wrap.style.display = 'block';
+
+      let datasets = [];
+      let isMoney = false;
+      if (chartMetric === 'money') {
+        isMoney = true;
+        datasets = [
+          {
+            label: 'Revenue ($)',
+            data: labels.map((d) => +byDate[d].rev.toFixed(2)),
+            borderColor: '#38bdf8',
+            backgroundColor: chartType === 'bar' ? 'rgba(56,189,248,0.7)' : 'rgba(56,189,248,0.14)',
+            tension: 0.25,
+            fill: chartType === 'line'
+          },
+          {
+            label: 'Commission ($)',
+            data: labels.map((d) => +byDate[d].comm.toFixed(2)),
+            borderColor: '#10b981',
+            backgroundColor: chartType === 'bar' ? 'rgba(16,185,129,0.75)' : 'rgba(16,185,129,0.14)',
+            tension: 0.25,
+            fill: chartType === 'line'
+          }
+        ];
+      } else if (chartMetric === 'bookings') {
+        datasets = [{
+          label: 'Bookings',
+          data: labels.map((d) => byDate[d].bookings),
+          borderColor: '#f97316',
+          backgroundColor: chartType === 'bar' ? 'rgba(249,115,22,0.75)' : 'rgba(249,115,22,0.15)',
+          tension: 0.25,
+          fill: chartType === 'line'
+        }];
+      } else if (chartMetric === 'leads') {
+        datasets = [{
+          label: 'Leads',
+          data: labels.map((d) => byDate[d].leads),
+          borderColor: '#a78bfa',
+          backgroundColor: chartType === 'bar' ? 'rgba(167,139,250,0.75)' : 'rgba(167,139,250,0.15)',
+          tension: 0.25,
+          fill: chartType === 'line'
+        }];
+      } else {
+        datasets = [{
+          label: 'Searches',
+          data: labels.map((d) => byDate[d].searches),
+          borderColor: '#f59e0b',
+          backgroundColor: chartType === 'bar' ? 'rgba(245,158,11,0.75)' : 'rgba(245,158,11,0.15)',
+          tension: 0.25,
+          fill: chartType === 'line'
+        }];
+      }
+
+      const ctx = $('dateChart').getContext('2d');
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(ctx, {
+        type: chartType,
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { labels: { color: '#e2e8f0', boxWidth: 12 } },
+            tooltip: {
+              backgroundColor: '#020617',
+              borderColor: '#475569',
+              borderWidth: 1,
+              callbacks: {
+                label: (item) => {
+                  const v = Number(item.raw || 0);
+                  return isMoney
+                    ? ` ${item.dataset.label}: $${v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                    : ` ${item.dataset.label}: ${v.toLocaleString()}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { ticks: { color: '#94a3b8', maxRotation: 45 }, grid: { color: 'rgba(51,65,85,0.4)' } },
+            y: {
+              beginAtZero: true,
+              ticks: {
+                color: '#94a3b8',
+                callback: (v) => isMoney ? '$' + Number(v).toLocaleString() : Number(v).toLocaleString()
+              },
+              grid: { color: 'rgba(51,65,85,0.55)' }
+            }
+          }
+        }
+      });
+    }
+
+    function getFilteredSortedRows() {
+      const q = $('tableSearch').value.trim().toLowerCase();
+      let rows = lastFlatRows;
+      if (q) {
+        rows = rows.filter((r) => lastCols.some((c) => String(r[c] ?? '').toLowerCase().includes(q)));
+      }
+      if (sortState.col) {
+        const col = sortState.col;
+        const mult = sortState.dir === 'asc' ? 1 : -1;
+        rows = [...rows].sort((a, b) => {
+          const av = a[col];
+          const bv = b[col];
+          if (av === undefined || av === null || av === '') return 1;
+          if (bv === undefined || bv === null || bv === '') return -1;
+          const an = Number(av);
+          const bn = Number(bv);
+          if (!Number.isNaN(an) && !Number.isNaN(bn)) return (an - bn) * mult;
+          return String(av).localeCompare(String(bv)) * mult;
+        });
+      }
+      return rows;
+    }
+
+    function isNumericColumn(col) {
+      return /(revenue|commission|booking|lead|search|visit|price|amount|cost|count|value)/i.test(col);
+    }
+
+    function renderTable() {
+      const empty = $('tableEmpty');
+      const wrap = $('tableWrap');
+      const q = $('tableSearch').value.trim();
+
+      if (!lastFlatRows.length) {
+        empty.style.display = 'block';
+        wrap.style.display = 'none';
+        $('tableMeta').textContent = '0 rows';
+        $('btnDownloadFilteredCsv').style.display = 'none';
+        return;
+      }
+
+      empty.style.display = 'none';
+      wrap.style.display = 'block';
+
+      const rows = getFilteredSortedRows();
+      $('tableMeta').textContent = q
+        ? `Showing ${rows.length.toLocaleString()} of ${lastFlatRows.length.toLocaleString()} rows`
+        : `${rows.length.toLocaleString()} row${rows.length === 1 ? '' : 's'} · ${lastCols.length} columns`;
+      $('btnDownloadFilteredCsv').style.display = (q && rows.length > 0) ? 'inline-flex' : 'none';
+
+      const thead = document.querySelector('#dataTable thead');
+      thead.innerHTML = '<tr>' + lastCols.map((c) => {
+        const ind = sortState.col === c ? `<span class="sort-ind">${sortState.dir === 'asc' ? '▲' : '▼'}</span>` : '';
+        return `<th data-col="${escapeHtml(c)}">${escapeHtml(c)}${ind}</th>`;
+      }).join('') + '</tr>';
+
+      thead.querySelectorAll('th').forEach((th) => {
+        th.onclick = () => {
+          const col = th.getAttribute('data-col');
+          if (sortState.col === col) sortState.dir = sortState.dir === 'asc' ? 'desc' : 'asc';
+          else sortState = { col, dir: isNumericColumn(col) ? 'desc' : 'asc' };
+          renderTable();
+        };
+      });
+
+      const tbody = document.querySelector('#dataTable tbody');
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="${lastCols.length}" style="text-align:center; padding:24px; color:#94a3b8;">No rows match "${escapeHtml(q)}".</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((r) => '<tr>' + lastCols.map((c) => {
+        const v = r[c];
+        const cls = (typeof v === 'number') ? ' class="num"' : '';
+        return `<td${cls}>${escapeHtml(v ?? '')}</td>`;
+      }).join('') + '</tr>').join('');
+    }
+
+    $('tableSearch').addEventListener('input', renderTable);
+
+    // ------------------------------------------------------------------
+    // CSV Export & Copy JSON
+    // ------------------------------------------------------------------
+    function csvEscape(val) {
+      if (val === undefined || val === null) return '';
+      const str = String(val);
+      if (/[",\r\n]/.test(str)) return `"${str.replace(/"/g, '""')}"`;
+      return str;
+    }
+
+    function buildCsvFilename(suffix = '') {
+      const epSlug = (lastEndpoint || $('endpoint').value)
+        .replace(/^\/api\//, '')
+        .replace(/[^a-zA-Z0-9]+/g, '-');
+      const s = lastStartDate || $('startDate').value;
+      const e = lastEndDate || $('endDate').value;
+      return `report_${epSlug}_${s}_to_${e}${suffix}.csv`;
+    }
+
+    function triggerDownload(content, filename, mime = 'text/csv;charset=utf-8;') {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportRowsToCsv(rows, suffix = '') {
+      if (!rows.length) {
+        showToast('No data to export.', true);
+        return;
+      }
+      const cols = lastCols.length ? lastCols : [...new Set(rows.flatMap(Object.keys))];
+      const lines = [
+        cols.map(csvEscape).join(','),
+        ...rows.map((r) => cols.map((c) => csvEscape(r[c])).join(','))
+      ];
+      const csv = '\uFEFF' + lines.join('\r\n');
+      const filename = buildCsvFilename(suffix);
+      triggerDownload(csv, filename);
+      showToast(`Downloaded ${rows.length.toLocaleString()} rows → ${filename}`);
+    }
+
+    $('btnDownloadCsv').onclick = () => {
+      const suffix = lastPagination && !lastPagination.AllPagesLoaded && lastPagination.TotalPages > 1
+        ? `_p${lastPagination.CurrentPage}`
+        : '';
+      exportRowsToCsv(lastFlatRows, suffix);
+    };
+
+    $('btnDownloadFilteredCsv').onclick = () => {
+      exportRowsToCsv(getFilteredSortedRows(), '_filtered');
+    };
+
+    $('btnDownloadApiCsv').onclick = async () => {
+      if (!ensureValidSession() || !validateDates()) return;
+      const endpoint = $('endpoint').value;
+      const includePaging = endpoint !== '/api/searches';
+      const params = buildQueryParams(undefined, includePaging);
+
+      try {
+        $('btnDownloadApiCsv').disabled = true;
+        setStatus(`Preparing CSV export from <strong>${escapeHtml(reportLabel(endpoint))}</strong>…`);
+        const { csvText } = await callApi(`${endpoint}?${params.toString()}`, 'text/csv');
+        lastEndpoint = endpoint;
+        lastStartDate = $('startDate').value;
+        lastEndDate = $('endDate').value;
+        const filename = buildCsvFilename('_raw');
+        triggerDownload('\uFEFF' + csvText, filename);
+        setStatus(`Downloaded CSV from <strong>${escapeHtml(reportLabel(endpoint))}</strong>.`, 'ok');
+        showToast(`Downloaded ${filename}`);
+      } catch (e) {
+        if (activeSession) setStatus(escapeHtml(friendlyError(e)), 'err');
+      } finally {
+        $('btnDownloadApiCsv').disabled = !activeSession;
+      }
+    };
+
+    $('btnCopyJson').onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(JSON.stringify(lastRows, null, 2));
+        showToast('JSON copied to clipboard.');
+      } catch {
+        showToast('Could not copy JSON.', true);
+      }
+    };
+
+    // ------------------------------------------------------------------
+    // Initialize App
+    // ------------------------------------------------------------------
+    (function init() {
+      const stored = loadStoredSession();
+      if (stored && stored.expired) {
+        showLoginView('Your session expired after 2 hours. Please sign in again.');
+      } else if (stored && stored.url && stored.key) {
+        activeSession = stored;
+        showAppView();
+      } else {
+        showLoginView();
+      }
+    })();
+  </script>
+</body>
+</html>
+
+
