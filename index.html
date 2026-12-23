@@ -455,71 +455,385 @@
     }
     input::placeholder { color: var(--muted); opacity: 0.78; }
 
-    /* Custom Material Dropdowns (applies to all select elements) */
-    select {
-      appearance: none;
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      padding: 10px 42px 10px 13px;
-      background-image: var(--select-chevron);
-      background-repeat: no-repeat;
-      background-position: right 14px center;
-      background-size: 16px 16px;
-      cursor: pointer;
-      text-overflow: ellipsis;
-      line-height: 1.35;
-      box-shadow: var(--shadow-sm);
-    }
-    select:hover {
-      background-color: var(--surface-elevated);
-      background-image: var(--select-chevron-active);
-    }
-    select:focus {
-      background-color: var(--surface-elevated);
-      background-image: var(--select-chevron-active);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-    select option,
-    select optgroup {
-      background-color: var(--surface);
-      color: var(--text);
-    }
-    select optgroup {
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.78rem;
-    }
-    select option {
-      font-weight: 500;
-      font-size: 0.84rem;
-      padding: 6px 10px;
+    /* Hidden native inputs/selects replaced by custom Material controls */
+    .native-hidden {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+      pointer-events: none !important;
     }
 
-    /* Crisp Date Picker Calendar Icon Visibility (both dark & light themes) */
-    input[type="date"] {
-      position: relative;
-      padding-right: 10px;
-      font-variant-numeric: tabular-nums;
-    }
-    [data-theme="dark"] input[type="date"] { color-scheme: dark; }
-    [data-theme="light"] input[type="date"] { color-scheme: light; }
-    input[type="date"]::-webkit-calendar-picker-indicator {
+    /* Custom Material Select Dropdown */
+    .cselect-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-align: left;
       cursor: pointer;
-      opacity: 0.92;
-      padding: 3px;
-      border-radius: 6px;
-      transition: opacity 0.18s var(--ease), transform 0.18s var(--ease), background-color 0.18s var(--ease);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease), background-color 0.2s var(--ease), transform 0.14s var(--ease);
     }
-    [data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator {
-      filter: brightness(1.25);
+    .cselect-trigger:hover {
+      background: var(--surface-elevated);
+      border-color: var(--border-strong);
+      transform: none;
     }
-    [data-theme="light"] input[type="date"]::-webkit-calendar-picker-indicator {
-      filter: none;
+    .cselect-trigger[aria-expanded="true"],
+    .cselect-trigger:focus-visible {
+      outline: none;
+      background: var(--surface-elevated);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
-    input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    .cselect-trigger.compact {
+      width: auto;
+      min-width: 162px;
+      padding: 7px 12px;
+      font-size: 0.79rem;
+    }
+    .cselect-label {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .cselect-label.placeholder { color: var(--muted); }
+    .cselect-chevron {
+      width: 16px;
+      height: 16px;
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: transform 0.22s var(--ease), color 0.18s var(--ease);
+    }
+    .cselect-trigger:hover .cselect-chevron,
+    .cselect-trigger[aria-expanded="true"] .cselect-chevron { color: var(--accent); }
+    .cselect-trigger[aria-expanded="true"] .cselect-chevron { transform: rotate(180deg); }
+
+    .cselect-menu {
+      position: fixed;
+      z-index: 9000;
+      min-width: 180px;
+      max-width: calc(100vw - 24px);
+      max-height: 310px;
+      overflow-y: auto;
+      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+      pointer-events: none;
+      transform-origin: top center;
+      transition: opacity 0.18s var(--ease), transform 0.2s var(--ease);
+    }
+    .cselect-menu.flip-up {
+      transform-origin: bottom center;
+      transform: translateY(6px) scale(0.98);
+    }
+    .cselect-menu.open {
       opacity: 1;
-      transform: scale(1.1);
-      background-color: var(--accent-soft);
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .cselect-menu::-webkit-scrollbar { width: 6px; }
+    .cselect-menu::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+    }
+    .cselect-group-label {
+      padding: 8px 10px 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .cselect-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 0.83rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: none;
+      transition: background-color 0.14s var(--ease), color 0.14s var(--ease);
+    }
+    .cselect-option:hover,
+    .cselect-option.focused {
+      background: var(--surface-hover);
+      color: var(--text);
+      transform: none;
+      box-shadow: none;
+    }
+    .cselect-option.selected {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+    .cselect-option-text {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .cselect-check {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+    .cselect-empty {
+      padding: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Custom Material Date Picker */
+    .cdate-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      padding: 10px 13px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease), background-color 0.2s var(--ease);
+    }
+    .cdate-trigger:hover {
+      background: var(--surface-elevated);
+      border-color: var(--border-strong);
+      transform: none;
+    }
+    .cdate-trigger[aria-expanded="true"],
+    .cdate-trigger:focus-visible {
+      outline: none;
+      background: var(--surface-elevated);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .cdate-icon {
+      width: 17px;
+      height: 17px;
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: color 0.18s var(--ease), transform 0.18s var(--ease);
+    }
+    .cdate-trigger:hover .cdate-icon,
+    .cdate-trigger[aria-expanded="true"] .cdate-icon {
+      color: var(--accent);
+      transform: scale(1.06);
+    }
+    .cdate-text {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .cdate-text.placeholder { color: var(--muted); }
+
+    .cdate-popover {
+      position: fixed;
+      z-index: 9000;
+      width: 296px;
+      max-width: calc(100vw - 24px);
+      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(-6px) scale(0.97);
+      pointer-events: none;
+      transform-origin: top center;
+      transition: opacity 0.18s var(--ease), transform 0.22s var(--ease);
+      user-select: none;
+    }
+    .cdate-popover.flip-up {
+      transform-origin: bottom center;
+      transform: translateY(6px) scale(0.97);
+    }
+    .cdate-popover.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .cdate-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .cdate-nav-btn {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 1.05rem;
+      box-shadow: none;
+    }
+    .cdate-nav-btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      color: var(--text);
+      transform: none;
+      box-shadow: none;
+    }
+    .cdate-nav-btn:disabled { opacity: 0.3; }
+    .cdate-title-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      box-shadow: none;
+    }
+    .cdate-title-btn:hover {
+      background: var(--surface-hover);
+      color: var(--accent-text);
+      transform: none;
+      box-shadow: none;
+    }
+    .cdate-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      margin-bottom: 4px;
+    }
+    .cdate-weekdays span {
+      text-align: center;
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+    .cdate-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+    }
+    .cdate-months-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 6px 0 8px;
+    }
+    .cdate-month-btn {
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: none;
+    }
+    .cdate-month-btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      color: var(--text);
+      transform: none;
+      box-shadow: none;
+    }
+    .cdate-month-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .cdate-month-btn:disabled { opacity: 0.3; }
+    .cdate-day {
+      height: 35px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      box-shadow: none;
+      position: relative;
+      transition: background-color 0.14s var(--ease), color 0.14s var(--ease), transform 0.12s var(--ease);
+    }
+    .cdate-day:hover:not(:disabled):not(.selected) {
+      background: var(--surface-hover);
+      transform: none;
+      box-shadow: none;
+    }
+    .cdate-day.muted { color: var(--muted); opacity: 0.5; }
+    .cdate-day.in-range {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-radius: 6px;
+    }
+    .cdate-day.today:not(.selected) {
+      border-color: var(--border-strong);
+    }
+    .cdate-day.selected {
+      background: linear-gradient(135deg, var(--accent), #fb923c);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(249, 115, 22, 0.38);
+      border-radius: 999px;
+    }
+    .cdate-day:disabled {
+      opacity: 0.25;
+      cursor: not-allowed;
+    }
+    .cdate-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .cdate-footer button {
+      font-size: 0.76rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      box-shadow: none;
     }
 
     button {
@@ -2129,6 +2443,7 @@
       $('startDate').value = fmtDate(start);
       $('endDate').value = fmtDate(finalEnd);
       markActivePreset(String(name));
+      syncAllCustomDates();
     }
 
     initDateBounds();
@@ -2183,6 +2498,7 @@
       customIntegrationCodes = [];
       renderIntegrationChips();
       updateActiveFilterCount();
+      syncAllCustomSelects();
     }
 
     $('endpoint').addEventListener('change', () => {
@@ -2794,6 +3110,8 @@
       else if (endpoint.includes('/leads') || totalLeads > 0) mSel.value = 'leads';
       else if (totalSearches > 0) mSel.value = 'searches';
       else mSel.value = 'rows';
+      syncCustomSelect(sel);
+      syncCustomSelect(mSel);
     }
 
     function getPieMetricValue(rawRow, metric) {
@@ -3099,9 +3417,482 @@
     };
 
     // ------------------------------------------------------------------
+    // Custom Material Dropdowns & Date Pickers (no native popups)
+    // ------------------------------------------------------------------
+    const CHEVRON_SVG = '<svg class="cselect-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+    const CHECK_SVG = '<svg class="cselect-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+    const CALENDAR_SVG = '<svg class="cdate-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+    const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    const customSelectRegistry = new Map();
+    const customDateRegistry = new Map();
+    let openPopover = null; // { trigger, el, close }
+
+    function closeAllPopovers() {
+      if (openPopover) {
+        openPopover.close();
+        openPopover = null;
+      }
+    }
+
+    function positionFloatingEl(trigger, floatingEl, matchWidth = false) {
+      const rect = trigger.getBoundingClientRect();
+      if (matchWidth) {
+        floatingEl.style.width = Math.max(rect.width, 180) + 'px';
+      }
+      // Temporarily show to measure height accurately
+      const wasOpen = floatingEl.classList.contains('open');
+      if (!wasOpen) {
+        floatingEl.style.visibility = 'hidden';
+        floatingEl.style.display = 'block';
+      }
+      const fw = floatingEl.offsetWidth || rect.width;
+      const fh = floatingEl.offsetHeight || 260;
+      const spaceBelow = window.innerHeight - rect.bottom - 12;
+      const spaceAbove = rect.top - 12;
+      const flipUp = spaceBelow < Math.min(fh, 240) && spaceAbove > spaceBelow;
+
+      floatingEl.classList.toggle('flip-up', flipUp);
+      const top = flipUp
+        ? Math.max(8, rect.top - fh - 6)
+        : Math.min(window.innerHeight - fh - 8, rect.bottom + 6);
+      let left = rect.left;
+      if (left + fw > window.innerWidth - 12) left = window.innerWidth - fw - 12;
+      left = Math.max(12, left);
+
+      floatingEl.style.top = top + 'px';
+      floatingEl.style.left = left + 'px';
+      if (!wasOpen) floatingEl.style.visibility = '';
+    }
+
+    function initCustomSelect(selectEl) {
+      if (!selectEl || customSelectRegistry.has(selectEl)) return;
+      selectEl.classList.add('native-hidden');
+      selectEl.tabIndex = -1;
+
+      const isCompact = Boolean(selectEl.closest('.control-inline'));
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'cselect-trigger' + (isCompact ? ' compact' : '');
+      trigger.setAttribute('aria-haspopup', 'listbox');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.innerHTML = `<span class="cselect-label"></span>${CHEVRON_SVG}`;
+      selectEl.insertAdjacentElement('afterend', trigger);
+
+      const menu = document.createElement('div');
+      menu.className = 'cselect-menu';
+      menu.setAttribute('role', 'listbox');
+      document.body.appendChild(menu);
+
+      let focusedIdx = -1;
+
+      function getOptionButtons() {
+        return [...menu.querySelectorAll('.cselect-option')];
+      }
+
+      function rebuildMenu() {
+        const frag = document.createDocumentFragment();
+        const children = [...selectEl.children];
+        let count = 0;
+
+        function appendOption(opt) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cselect-option' + (opt.value === selectEl.value ? ' selected' : '');
+          btn.setAttribute('role', 'option');
+          btn.setAttribute('aria-selected', opt.value === selectEl.value ? 'true' : 'false');
+          btn.dataset.value = opt.value;
+          btn.innerHTML = `<span class="cselect-option-text">${escapeHtml(opt.textContent)}</span>${opt.value === selectEl.value ? CHECK_SVG : ''}`;
+          btn.onclick = () => {
+            selectEl.value = opt.value;
+            selectEl.dispatchEvent(new Event('change', { bubbles: true }));
+            updateTrigger();
+            closeMenu();
+            trigger.focus();
+          };
+          frag.appendChild(btn);
+          count++;
+        }
+
+        children.forEach((child) => {
+          if (child.tagName === 'OPTGROUP') {
+            const lbl = document.createElement('div');
+            lbl.className = 'cselect-group-label';
+            lbl.textContent = child.label || '';
+            frag.appendChild(lbl);
+            [...child.children].forEach((opt) => {
+              if (opt.tagName === 'OPTION') appendOption(opt);
+            });
+          } else if (child.tagName === 'OPTION') {
+            appendOption(child);
+          }
+        });
+
+        menu.innerHTML = '';
+        if (count === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'cselect-empty';
+          empty.textContent = 'No options available';
+          menu.appendChild(empty);
+        } else {
+          menu.appendChild(frag);
+        }
+      }
+
+      function updateTrigger() {
+        const lblEl = trigger.querySelector('.cselect-label');
+        const selOpt = selectEl.options[selectEl.selectedIndex];
+        if (selOpt) {
+          lblEl.textContent = selOpt.textContent;
+          lblEl.classList.remove('placeholder');
+        } else {
+          lblEl.textContent = '—';
+          lblEl.classList.add('placeholder');
+        }
+        menu.querySelectorAll('.cselect-option').forEach((btn) => {
+          const active = btn.dataset.value === selectEl.value;
+          btn.classList.toggle('selected', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          const oldCheck = btn.querySelector('.cselect-check');
+          if (active && !oldCheck) btn.insertAdjacentHTML('beforeend', CHECK_SVG);
+          else if (!active && oldCheck) oldCheck.remove();
+        });
+      }
+
+      function openMenu() {
+        closeAllPopovers();
+        hideTip();
+        rebuildMenu();
+        updateTrigger();
+        positionFloatingEl(trigger, menu, true);
+        menu.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+        const btns = getOptionButtons();
+        focusedIdx = btns.findIndex((b) => b.classList.contains('selected'));
+        if (focusedIdx >= 0) btns[focusedIdx].scrollIntoView({ block: 'nearest' });
+        openPopover = { trigger, el: menu, close: closeMenu };
+      }
+
+      function closeMenu() {
+        menu.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+        focusedIdx = -1;
+        menu.querySelectorAll('.focused').forEach((b) => b.classList.remove('focused'));
+      }
+
+      trigger.onclick = (e) => {
+        e.stopPropagation();
+        if (menu.classList.contains('open')) closeAllPopovers();
+        else openMenu();
+      };
+
+      trigger.onkeydown = (e) => {
+        if (['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(e.key)) {
+          e.preventDefault();
+          if (!menu.classList.contains('open')) {
+            openMenu();
+          } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            const btns = getOptionButtons();
+            if (!btns.length) return;
+            btns.forEach((b) => b.classList.remove('focused'));
+            const dir = e.key === 'ArrowDown' ? 1 : -1;
+            focusedIdx = (focusedIdx + dir + btns.length) % btns.length;
+            btns[focusedIdx].classList.add('focused');
+            btns[focusedIdx].scrollIntoView({ block: 'nearest' });
+          } else if (e.key === 'Enter' || e.key === ' ') {
+            const btns = getOptionButtons();
+            if (focusedIdx >= 0 && btns[focusedIdx]) btns[focusedIdx].click();
+          }
+        } else if (e.key === 'Escape' && menu.classList.contains('open')) {
+          e.preventDefault();
+          closeAllPopovers();
+        }
+      };
+
+      const observer = new MutationObserver(() => {
+        rebuildMenu();
+        updateTrigger();
+      });
+      observer.observe(selectEl, { childList: true, subtree: true, attributes: true, attributeFilter: ['label', 'disabled'] });
+
+      selectEl.addEventListener('change', updateTrigger);
+      rebuildMenu();
+      updateTrigger();
+
+      customSelectRegistry.set(selectEl, { updateTrigger, rebuildMenu });
+    }
+
+    function syncCustomSelect(selectEl) {
+      const api = customSelectRegistry.get(selectEl);
+      if (api) api.updateTrigger();
+    }
+
+    function syncAllCustomSelects() {
+      customSelectRegistry.forEach((api) => api.updateTrigger());
+    }
+
+    function parseIsoDate(str) {
+      if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatReadableDate(str) {
+      const d = parseIsoDate(str);
+      if (!d) return '';
+      return `${MONTH_SHORT[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+    }
+
+    function initCustomDatePicker(inputEl) {
+      if (!inputEl || customDateRegistry.has(inputEl)) return;
+      inputEl.classList.add('native-hidden');
+      inputEl.tabIndex = -1;
+
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'cdate-trigger';
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.innerHTML = `${CALENDAR_SVG}<span class="cdate-text"></span>`;
+      inputEl.insertAdjacentElement('afterend', trigger);
+
+      const pop = document.createElement('div');
+      pop.className = 'cdate-popover';
+      pop.setAttribute('role', 'dialog');
+      pop.setAttribute('aria-label', 'Choose date');
+      document.body.appendChild(pop);
+
+      let viewYear = new Date().getFullYear();
+      let viewMonth = new Date().getMonth();
+      let mode = 'days'; // 'days' | 'months'
+
+      function updateTrigger() {
+        const txt = trigger.querySelector('.cdate-text');
+        const readable = formatReadableDate(inputEl.value);
+        if (readable) {
+          txt.textContent = readable;
+          txt.classList.remove('placeholder');
+        } else {
+          txt.textContent = 'Select date';
+          txt.classList.add('placeholder');
+        }
+      }
+
+      function renderPopover() {
+        const maxStr = inputEl.max || '';
+        const selectedStr = inputEl.value || '';
+        const todayStr = fmtDate(new Date());
+        const startStr = $('startDate').value || '';
+        const endStr = $('endDate').value || '';
+        const maxDate = parseIsoDate(maxStr);
+
+        const prevDisabled = false;
+        const nextDisabled = mode === 'days'
+          ? (maxDate && new Date(viewYear, viewMonth + 1, 1) > maxDate)
+          : (maxDate && viewYear + 1 > maxDate.getFullYear());
+
+        let bodyHtml = '';
+        if (mode === 'days') {
+          const firstDow = new Date(viewYear, viewMonth, 1).getDay();
+          const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+          const prevMonthDays = new Date(viewYear, viewMonth, 0).getDate();
+
+          const cells = [];
+          for (let i = firstDow - 1; i >= 0; i--) {
+            const d = new Date(viewYear, viewMonth - 1, prevMonthDays - i);
+            cells.push({ date: d, muted: true });
+          }
+          for (let day = 1; day <= daysInMonth; day++) {
+            cells.push({ date: new Date(viewYear, viewMonth, day), muted: false });
+          }
+          while (cells.length < 42) {
+            const nextDay = cells.length - (firstDow + daysInMonth) + 1;
+            cells.push({ date: new Date(viewYear, viewMonth + 1, nextDay), muted: true });
+          }
+
+          bodyHtml = `
+            <div class="cdate-weekdays">
+              <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+            </div>
+            <div class="cdate-grid">
+              ${cells.map(({ date, muted }) => {
+                const iso = fmtDate(date);
+                const disabled = Boolean(maxStr && iso > maxStr);
+                const isSelected = iso === selectedStr;
+                const isToday = iso === todayStr;
+                const inRange = Boolean(startStr && endStr && startStr < endStr && iso > startStr && iso < endStr);
+                const cls = [
+                  'cdate-day',
+                  muted ? 'muted' : '',
+                  isSelected ? 'selected' : '',
+                  inRange && !isSelected ? 'in-range' : '',
+                  isToday ? 'today' : ''
+                ].filter(Boolean).join(' ');
+                return `<button type="button" class="${cls}" data-iso="${iso}" ${disabled ? 'disabled' : ''}>${date.getDate()}</button>`;
+              }).join('')}
+            </div>
+          `;
+        } else {
+          bodyHtml = `
+            <div class="cdate-months-grid">
+              ${MONTH_SHORT.map((name, idx) => {
+                const disabled = Boolean(maxDate && new Date(viewYear, idx, 1) > maxDate);
+                const active = idx === viewMonth;
+                return `<button type="button" class="cdate-month-btn${active ? ' active' : ''}" data-month="${idx}" ${disabled ? 'disabled' : ''}>${name}</button>`;
+              }).join('')}
+            </div>
+          `;
+        }
+
+        const headerTitle = mode === 'days' ? `${MONTH_NAMES[viewMonth]} ${viewYear}` : `${viewYear}`;
+        pop.innerHTML = `
+          <div class="cdate-header">
+            <button type="button" class="cdate-nav-btn" data-nav="prev" aria-label="Previous" ${prevDisabled ? 'disabled' : ''}>‹</button>
+            <button type="button" class="cdate-title-btn" data-nav="toggle">${headerTitle}</button>
+            <button type="button" class="cdate-nav-btn" data-nav="next" aria-label="Next" ${nextDisabled ? 'disabled' : ''}>›</button>
+          </div>
+          ${bodyHtml}
+          <div class="cdate-footer">
+            <button type="button" class="ghost sm" data-nav="latest">${maxStr ? 'Latest available' : 'Today'}</button>
+            <button type="button" class="sm" data-nav="close">Done</button>
+          </div>
+        `;
+
+        pop.querySelector('[data-nav="prev"]').onclick = (e) => {
+          e.stopPropagation();
+          if (mode === 'days') {
+            viewMonth--;
+            if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+          } else {
+            viewYear--;
+          }
+          renderPopover();
+        };
+        pop.querySelector('[data-nav="next"]').onclick = (e) => {
+          e.stopPropagation();
+          if (mode === 'days') {
+            viewMonth++;
+            if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+          } else {
+            viewYear++;
+          }
+          renderPopover();
+        };
+        pop.querySelector('[data-nav="toggle"]').onclick = (e) => {
+          e.stopPropagation();
+          mode = mode === 'days' ? 'months' : 'days';
+          renderPopover();
+        };
+        pop.querySelector('[data-nav="latest"]').onclick = (e) => {
+          e.stopPropagation();
+          const target = maxStr || todayStr;
+          inputEl.value = target;
+          inputEl.dispatchEvent(new Event('change', { bubbles: true }));
+          syncAllCustomDates();
+          closeAllPopovers();
+        };
+        pop.querySelector('[data-nav="close"]').onclick = (e) => {
+          e.stopPropagation();
+          closeAllPopovers();
+        };
+        pop.querySelectorAll('.cdate-day').forEach((btn) => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            inputEl.value = btn.dataset.iso;
+            inputEl.dispatchEvent(new Event('change', { bubbles: true }));
+            syncAllCustomDates();
+            closeAllPopovers();
+            trigger.focus();
+          };
+        });
+        pop.querySelectorAll('.cdate-month-btn').forEach((btn) => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            viewMonth = Number(btn.dataset.month);
+            mode = 'days';
+            renderPopover();
+          };
+        });
+      }
+
+      function openPop() {
+        closeAllPopovers();
+        hideTip();
+        const cur = parseIsoDate(inputEl.value) || parseIsoDate(inputEl.max) || new Date();
+        viewYear = cur.getFullYear();
+        viewMonth = cur.getMonth();
+        mode = 'days';
+        renderPopover();
+        positionFloatingEl(trigger, pop, false);
+        pop.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+        openPopover = { trigger, el: pop, close: closePop };
+      }
+
+      function closePop() {
+        pop.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+
+      trigger.onclick = (e) => {
+        e.stopPropagation();
+        if (pop.classList.contains('open')) closeAllPopovers();
+        else openPop();
+      };
+
+      trigger.onkeydown = (e) => {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (!pop.classList.contains('open')) openPop();
+        } else if (e.key === 'Escape' && pop.classList.contains('open')) {
+          e.preventDefault();
+          closeAllPopovers();
+        }
+      };
+
+      inputEl.addEventListener('change', updateTrigger);
+      updateTrigger();
+      customDateRegistry.set(inputEl, { updateTrigger });
+    }
+
+    function syncAllCustomDates() {
+      customDateRegistry.forEach((api) => api.updateTrigger());
+    }
+
+    // Global popover dismissal
+    document.addEventListener('click', (e) => {
+      if (!openPopover) return;
+      if (openPopover.el.contains(e.target) || openPopover.trigger.contains(e.target)) return;
+      closeAllPopovers();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && openPopover) {
+        const t = openPopover.trigger;
+        closeAllPopovers();
+        t.focus();
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (openPopover) {
+        positionFloatingEl(openPopover.trigger, openPopover.el, openPopover.el.classList.contains('cselect-menu'));
+      }
+    });
+    window.addEventListener('scroll', (e) => {
+      if (!openPopover) return;
+      if (openPopover.el.contains(e.target)) return;
+      closeAllPopovers();
+    }, true);
+
+    // ------------------------------------------------------------------
     // Initialize App
     // ------------------------------------------------------------------
     (function init() {
+      document.querySelectorAll('select').forEach(initCustomSelect);
+      document.querySelectorAll('input[type="date"]').forEach(initCustomDatePicker);
+      syncAllCustomDates();
+      syncAllCustomSelects();
+
       const stored = loadStoredSession();
       if (stored && stored.expired) {
         showLoginView('Your session expired after 2 hours. Please sign in again.');
