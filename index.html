@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,29 +7,111 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='%231e293b' stroke='%23334155' stroke-width='2'/%3E%3Crect x='15' y='34' width='8' height='16' rx='2' fill='%2338bdf8'/%3E%3Crect x='28' y='26' width='8' height='24' rx='2' fill='%23f97316'/%3E%3Crect x='41' y='18' width='8' height='32' rx='2' fill='%2310b981'/%3E%3Cpath d='M16 27 L30 19 L45 12' fill='none' stroke='%23f8fafc' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='45' cy='12' r='3' fill='%2310b981'/%3E%3C/svg%3E" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
-    :root {
-      --bg: #0f172a;
-      --bg-elevated: #111c33;
-      --panel: #1e293b;
-      --panel-hover: #25334a;
-      --border: #334155;
-      --border-strong: #475569;
+    :root,
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --bg-gradient-a: rgba(249, 115, 22, 0.13);
+      --bg-gradient-b: rgba(56, 189, 248, 0.10);
+      --surface: #151f32;
+      --surface-elevated: #1b2840;
+      --surface-subtle: #0f1729;
+      --surface-hover: #22324f;
+      --header-bg: rgba(11, 17, 32, 0.86);
+      --input-bg: #0d1526;
+      --table-head-bg: #0d1526;
+      --code-bg: #0b1220;
+      --border: #2a3954;
+      --border-strong: #3e5275;
       --text: #f1f5f9;
       --text-soft: #cbd5e1;
       --muted: #94a3b8;
       --accent: #f97316;
-      --accent-hover: #ea580c;
-      --accent-soft: rgba(249, 115, 22, 0.14);
+      --accent-hover: #fb923c;
+      --accent-pressed: #ea580c;
+      --accent-soft: rgba(249, 115, 22, 0.16);
+      --accent-text: #fdba74;
       --green: #10b981;
-      --green-soft: rgba(16, 185, 129, 0.14);
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --green-text: #6ee7b7;
       --blue: #38bdf8;
-      --blue-soft: rgba(56, 189, 248, 0.14);
+      --blue-soft: rgba(56, 189, 248, 0.16);
+      --purple: #a78bfa;
       --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --amber-text: #fde68a;
       --red: #ef4444;
-      --red-soft: rgba(239, 68, 68, 0.14);
-      --radius: 12px;
-      --radius-sm: 8px;
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --red-text: #fecaca;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.24);
+      --shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.50), 0 6px 18px rgba(0, 0, 0, 0.30);
+      --row-hover: rgba(255, 255, 255, 0.04);
+      --tip-bg: #020617;
+      --tip-text: #f8fafc;
+      --tip-border: #475569;
+      --chart-grid: rgba(148, 163, 184, 0.14);
+      --chart-tick: #94a3b8;
+      --chart-legend: #e2e8f0;
+      --chart-tooltip-bg: #020617;
+      --chart-tooltip-border: #475569;
+      --btn-neutral-bg: #24324a;
+      --btn-neutral-hover: #2f405d;
+      --radius: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+      --ease: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f1f5f9;
+      --bg-gradient-a: rgba(249, 115, 22, 0.10);
+      --bg-gradient-b: rgba(14, 165, 233, 0.10);
+      --surface: #ffffff;
+      --surface-elevated: #f8fafc;
+      --surface-subtle: #f1f5f9;
+      --surface-hover: #eef2f7;
+      --header-bg: rgba(255, 255, 255, 0.88);
+      --input-bg: #f8fafc;
+      --table-head-bg: #f1f5f9;
+      --code-bg: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --accent: #ea580c;
+      --accent-hover: #f97316;
+      --accent-pressed: #c2410c;
+      --accent-soft: rgba(234, 88, 12, 0.11);
+      --accent-text: #c2410c;
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.11);
+      --green-text: #047857;
+      --blue: #0284c7;
+      --blue-soft: rgba(2, 132, 199, 0.11);
+      --purple: #7c3aed;
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --amber-text: #b45309;
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.10);
+      --red-text: #b91c1c;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 24px 48px rgba(15, 23, 42, 0.14), 0 8px 18px rgba(15, 23, 42, 0.06);
+      --row-hover: rgba(15, 23, 42, 0.03);
+      --tip-bg: #0f172a;
+      --tip-text: #f8fafc;
+      --tip-border: #334155;
+      --chart-grid: rgba(15, 23, 42, 0.08);
+      --chart-tick: #475569;
+      --chart-legend: #1e293b;
+      --chart-tooltip-bg: #0f172a;
+      --chart-tooltip-border: #334155;
+      --btn-neutral-bg: #e2e8f0;
+      --btn-neutral-hover: #cbd5e1;
     }
 
     * { box-sizing: border-box; }
@@ -37,85 +119,149 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 8% 0%, var(--bg-gradient-a), transparent 40%),
+        radial-gradient(circle at 92% 4%, var(--bg-gradient-b), transparent 38%),
+        var(--bg);
+      background-attachment: fixed;
       color: var(--text);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
+      transition: background-color 0.28s var(--ease), color 0.28s var(--ease);
     }
+
+    /* Keyframes */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 3px var(--green-soft); }
+      50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.06); }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .stagger-1 { animation: fadeSlideUp 0.42s var(--ease) both; }
+    .stagger-2 { animation: fadeSlideUp 0.42s var(--ease) 0.06s both; }
+    .stagger-3 { animation: fadeSlideUp 0.42s var(--ease) 0.12s both; }
+    .stagger-4 { animation: fadeSlideUp 0.42s var(--ease) 0.18s both; }
+
+    .view-panel.active-panel {
+      animation: viewEnter 0.28s var(--ease) both;
+    }
+
+    /* Theme Toggle Button */
+    .theme-toggle {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-soft);
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease), color 0.2s var(--ease);
+    }
+    .theme-toggle:hover {
+      background: var(--surface-hover);
+      color: var(--accent);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .theme-toggle:active { transform: scale(0.93); }
+    .theme-toggle svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.35s var(--ease);
+    }
+    .theme-toggle:hover svg { transform: rotate(18deg); }
 
     /* Login View */
     .login-screen {
+      position: relative;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(249, 115, 22, 0.10), transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.08), transparent 45%),
-        var(--bg);
+    }
+
+    .login-theme-corner {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      z-index: 50;
     }
 
     .login-card {
       width: 100%;
-      max-width: 420px;
-      background: var(--panel);
+      max-width: 430px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px 28px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border-radius: 22px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow-lg);
+      animation: fadeSlideUp 0.45s var(--ease) both;
+      transition: background-color 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
     }
 
     .login-brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 24px;
+      gap: 14px;
+      margin-bottom: 28px;
     }
 
     .login-brand h1 {
       margin: 0;
-      font-size: 1.2rem;
+      font-size: 1.28rem;
       font-weight: 700;
       line-height: 1.2;
+      letter-spacing: -0.02em;
     }
 
     .login-brand p {
-      margin: 2px 0 0;
-      font-size: 0.82rem;
+      margin: 3px 0 0;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
-    .login-field { margin-bottom: 16px; }
+    .login-field { margin-bottom: 18px; }
 
-    .login-error {
-      display: none;
-      margin-bottom: 16px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--red-soft);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fecaca;
-      font-size: 0.82rem;
-    }
-    .login-error.show { display: block; }
-
+    .login-error,
     .login-notice {
       display: none;
       margin-bottom: 16px;
-      padding: 10px 12px;
+      padding: 11px 14px;
       border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      animation: viewEnter 0.25s var(--ease) both;
+    }
+    .login-error {
+      background: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: var(--red-text);
+    }
+    .login-notice {
       background: var(--amber-soft);
       border: 1px solid rgba(245, 158, 11, 0.4);
-      color: #fde68a;
-      font-size: 0.82rem;
+      color: var(--amber-text);
     }
+    .login-error.show,
     .login-notice.show { display: block; }
 
     .login-footnote {
-      margin-top: 16px;
-      font-size: 0.76rem;
+      margin-top: 18px;
+      font-size: 0.77rem;
       color: var(--muted);
       text-align: center;
     }
@@ -131,40 +277,41 @@
       justify-content: space-between;
       gap: 12px;
       padding: 14px 24px;
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(10px);
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
+      transition: background-color 0.28s var(--ease), border-color 0.28s var(--ease);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       background: linear-gradient(135deg, var(--accent), #fb923c);
       color: #fff;
-      font-weight: 800;
-      font-size: 0.95rem;
       display: grid;
       place-items: center;
-      letter-spacing: -0.02em;
       flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(249, 115, 22, 0.30);
     }
 
     .brand h1 {
       margin: 0;
-      font-size: 1.05rem;
-      font-weight: 650;
+      font-size: 1.08rem;
+      font-weight: 700;
       line-height: 1.2;
+      letter-spacing: -0.02em;
     }
 
     .brand-sub {
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       color: var(--muted);
     }
 
@@ -178,14 +325,17 @@
     .session-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       font-size: 0.78rem;
-      padding: 6px 12px;
+      font-weight: 550;
+      padding: 7px 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--panel);
+      background: var(--surface);
       color: var(--text-soft);
       font-variant-numeric: tabular-nums;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease);
     }
     .dot {
       width: 8px;
@@ -194,28 +344,33 @@
       background: var(--green);
       box-shadow: 0 0 0 3px var(--green-soft);
       flex-shrink: 0;
+      animation: pulseDot 2.4s ease-in-out infinite;
     }
     .session-pill.warn .dot {
       background: var(--amber);
       box-shadow: 0 0 0 3px var(--amber-soft);
+      animation: none;
     }
     .session-pill.err .dot {
       background: var(--red);
       box-shadow: 0 0 0 3px var(--red-soft);
+      animation: none;
     }
 
     main {
-      max-width: 1420px;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 20px 24px 56px;
+      padding: 22px 24px 64px;
     }
 
     .card {
-      background: var(--panel);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      transition: background-color 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
     }
 
     .card-header {
@@ -224,16 +379,17 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     .card-title {
-      font-size: 0.88rem;
-      font-weight: 650;
+      font-size: 0.92rem;
+      font-weight: 700;
       color: var(--text);
       margin: 0;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
+      letter-spacing: -0.01em;
     }
     .card-hint {
       font-size: 0.76rem;
@@ -243,109 +399,151 @@
     .step-num {
       display: inline-grid;
       place-items: center;
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border-radius: 999px;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-text);
     }
 
     .grid-controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 12px;
       align-items: end;
     }
     .grid-primary {
       display: grid;
-      grid-template-columns: minmax(250px, 1.5fr) repeat(2, minmax(145px, 0.9fr)) repeat(2, minmax(85px, 0.5fr)) minmax(150px, 0.85fr);
+      grid-template-columns: minmax(250px, 1.5fr) repeat(2, minmax(150px, 0.95fr)) repeat(2, minmax(85px, 0.5fr)) minmax(155px, 0.85fr);
       gap: 12px;
       align-items: end;
     }
-    @media (max-width: 1024px) {
-      .grid-primary { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    @media (max-width: 1080px) {
+      .grid-primary { grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); }
     }
 
     label {
       display: block;
       font-size: 0.74rem;
-      font-weight: 550;
+      font-weight: 600;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
+      letter-spacing: 0.01em;
     }
 
     input, select {
       width: 100%;
-      padding: 9px 11px;
-      background: var(--bg);
+      padding: 10px 12px;
+      background: var(--input-bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       color: var(--text);
       font-size: 0.85rem;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease), background-color 0.25s var(--ease), color 0.25s var(--ease);
     }
+    input:hover, select:hover { border-color: var(--border-strong); }
     input:focus, select:focus {
       outline: none;
       border-color: var(--accent);
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
-    input::placeholder { color: #64748b; }
+    input::placeholder { color: var(--muted); opacity: 0.78; }
+
+    /* Crisp Date Picker Calendar Icon Visibility (both dark & light themes) */
+    input[type="date"] {
+      position: relative;
+      padding-right: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    [data-theme="dark"] input[type="date"] { color-scheme: dark; }
+    [data-theme="light"] input[type="date"] { color-scheme: light; }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+      opacity: 0.92;
+      padding: 3px;
+      border-radius: 6px;
+      transition: opacity 0.18s var(--ease), transform 0.18s var(--ease), background-color 0.18s var(--ease);
+    }
+    [data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: brightness(1.25);
+    }
+    [data-theme="light"] input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: none;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator:hover {
+      opacity: 1;
+      transform: scale(1.1);
+      background-color: var(--accent-soft);
+    }
 
     button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px 14px;
+      padding: 9px 15px;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      background: #334155;
+      background: var(--btn-neutral-bg);
       color: var(--text);
       font-size: 0.84rem;
-      font-weight: 550;
+      font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      transition: background 0.18s var(--ease), border-color 0.18s var(--ease), transform 0.14s var(--ease), box-shadow 0.18s var(--ease), opacity 0.18s var(--ease);
       white-space: nowrap;
     }
-    button:hover:not(:disabled) { background: #475569; }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
-    button.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      font-weight: 600;
+    button:hover:not(:disabled) {
+      background: var(--btn-neutral-hover);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
     }
-    button.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    button:active:not(:disabled) { transform: scale(0.97); }
+    button:disabled { opacity: 0.44; cursor: not-allowed; }
+    button.primary {
+      background: linear-gradient(135deg, var(--accent), #fb923c);
+      border-color: transparent;
+      color: #fff;
+      font-weight: 650;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.30);
+    }
+    button.primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+      box-shadow: 0 6px 20px rgba(249, 115, 22, 0.38);
+    }
     button.ghost {
       background: transparent;
       border-color: var(--border);
       color: var(--text-soft);
     }
-    button.ghost:hover:not(:disabled) { background: rgba(255, 255, 255, 0.06); }
+    button.ghost:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
     button.success {
       background: var(--green-soft);
-      border-color: rgba(16, 185, 129, 0.4);
-      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.40);
+      color: var(--green-text);
     }
-    button.success:hover:not(:disabled) { background: rgba(16, 185, 129, 0.24); }
-    button.sm { padding: 5px 10px; font-size: 0.76rem; }
+    button.success:hover:not(:disabled) {
+      background: rgba(16, 185, 129, 0.24);
+    }
+    button.sm { padding: 6px 11px; font-size: 0.77rem; }
 
-    .input-group {
-      display: flex;
-      gap: 6px;
-    }
+    .input-group { display: flex; gap: 6px; }
     .input-group input { flex: 1; }
 
     .endpoint-note {
-      margin-top: 10px;
-      padding: 8px 12px;
+      margin-top: 12px;
+      padding: 9px 13px;
       border-radius: var(--radius-sm);
-      background: var(--bg-elevated);
-      border: 1px solid rgba(51, 65, 85, 0.7);
-      font-size: 0.79rem;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
       color: var(--text-soft);
+      transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease);
     }
 
     .presets-row {
@@ -354,17 +552,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(51, 65, 85, 0.7);
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
     }
     .presets { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .presets-label { font-size: 0.74rem; color: var(--muted); margin-right: 4px; }
-    .presets button { font-size: 0.76rem; padding: 5px 10px; background: var(--bg); }
+    .presets-label { font-size: 0.74rem; font-weight: 600; color: var(--muted); margin-right: 4px; }
+    .presets button {
+      font-size: 0.77rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--text-soft);
+    }
     .presets button.active {
       background: var(--accent-soft);
       border-color: var(--accent);
-      color: #fdba74;
+      color: var(--accent-text);
     }
 
     .lag-note { font-size: 0.74rem; color: var(--muted); }
@@ -373,26 +577,32 @@
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
-      margin-top: 6px;
+      margin-top: 7px;
     }
     .chip {
       font-size: 0.7rem;
-      padding: 2px 7px;
+      font-weight: 550;
+      padding: 3px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface-subtle);
       color: var(--text-soft);
       cursor: pointer;
+      transition: border-color 0.16s var(--ease), color 0.16s var(--ease), transform 0.14s var(--ease);
     }
-    .chip:hover { border-color: var(--accent); color: #fdba74; }
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+      transform: translateY(-1px);
+    }
 
     /* Integration Codes Picker */
     .integration-picker {
       grid-column: 1 / -1;
-      background: var(--bg-elevated);
-      border: 1px solid rgba(51, 65, 85, 0.8);
-      border-radius: var(--radius-sm);
-      padding: 12px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
     }
     .integration-top {
       display: flex;
@@ -400,47 +610,37 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .integration-top label { margin: 0; }
-    .integration-status {
-      font-size: 0.73rem;
-      color: var(--muted);
-    }
-    .integration-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    .integration-status { font-size: 0.74rem; color: var(--muted); font-weight: 550; }
+    .integration-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .int-chip {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--input-bg);
       color: var(--text-soft);
       font-size: 0.79rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      transition: background 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease), transform 0.14s var(--ease);
     }
-    .int-chip:hover {
-      border-color: var(--border-strong);
-      background: var(--panel-hover);
-    }
+    .int-chip:hover { border-color: var(--border-strong); transform: translateY(-1px); }
     .int-chip.selected {
       background: var(--accent-soft);
       border-color: var(--accent);
-      color: #fdba74;
+      color: var(--accent-text);
     }
     .int-chip .check {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       width: 14px;
       text-align: center;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 700;
     }
     .int-chip .remove {
       margin-left: 2px;
@@ -450,15 +650,15 @@
       padding: 0 2px;
       line-height: 1;
     }
-    .int-chip .remove:hover { color: #fecaca; }
+    .int-chip .remove:hover { color: var(--red); }
     .integration-add {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       margin-top: 10px;
-      max-width: 380px;
+      max-width: 400px;
     }
     .integration-add input {
-      padding: 7px 10px;
+      padding: 8px 11px;
       font-size: 0.8rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
@@ -466,47 +666,53 @@
     details.filters-panel {
       margin-top: 14px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: rgba(15, 23, 42, 0.45);
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      overflow: hidden;
+      transition: border-color 0.2s var(--ease), background-color 0.25s var(--ease);
     }
     details.filters-panel summary {
       list-style: none;
       cursor: pointer;
-      padding: 10px 14px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      padding: 11px 15px;
+      font-size: 0.83rem;
+      font-weight: 650;
       color: var(--text-soft);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       user-select: none;
+      transition: background-color 0.16s var(--ease), color 0.16s var(--ease);
     }
     details.filters-panel summary::-webkit-details-marker { display: none; }
-    details.filters-panel summary:hover { color: var(--text); }
+    details.filters-panel summary:hover { background: var(--surface-hover); color: var(--text); }
     .summary-left { display: flex; align-items: center; gap: 8px; }
-    .summary-arrow { transition: transform 0.15s; font-size: 0.7rem; color: var(--muted); }
+    .summary-arrow { transition: transform 0.2s var(--ease); font-size: 0.7rem; color: var(--muted); }
     details.filters-panel[open] .summary-arrow { transform: rotate(90deg); }
+    details.filters-panel[open] .filters-body { animation: viewEnter 0.22s var(--ease) both; }
     .filter-count {
       font-size: 0.68rem;
-      padding: 1px 7px;
+      font-weight: 700;
+      padding: 2px 8px;
       border-radius: 999px;
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-text);
       display: none;
     }
     .filter-count.show { display: inline-block; }
     .filters-body {
-      padding: 12px 14px 14px;
+      padding: 14px 16px 16px;
       border-top: 1px solid var(--border);
+      background: var(--surface);
     }
     .filters-subhead {
       font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       color: var(--muted);
-      margin: 14px 0 8px;
-      font-weight: 650;
+      margin: 16px 0 9px;
+      font-weight: 700;
     }
     .filters-subhead:first-child { margin-top: 0; }
     .filters-actions {
@@ -515,9 +721,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(51, 65, 85, 0.55);
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
 
     .checkbox-label {
@@ -525,14 +731,16 @@
       align-items: center;
       gap: 8px;
       margin: 0;
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       color: var(--text-soft);
       cursor: pointer;
     }
     .checkbox-label input[type="checkbox"] {
-      width: auto;
+      width: 16px;
+      height: 16px;
       margin: 0;
       accent-color: var(--accent);
+      cursor: pointer;
     }
 
     .status-strip {
@@ -541,22 +749,22 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--panel);
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
       border: 1px solid var(--border);
-      margin-bottom: 16px;
-      font-size: 0.82rem;
+      margin-bottom: 18px;
+      font-size: 0.83rem;
       color: var(--text-soft);
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
     }
     .status-strip.err {
       background: var(--red-soft);
       border-color: rgba(239, 68, 68, 0.45);
-      color: #fecaca;
+      color: var(--red-text);
     }
-    .status-strip.ok {
-      border-color: rgba(16, 185, 129, 0.35);
-    }
+    .status-strip.ok { border-color: rgba(16, 185, 129, 0.42); }
     .pagination-bar {
       display: flex;
       align-items: center;
@@ -566,70 +774,91 @@
       color: var(--muted);
     }
 
+    /* KPI Cards */
     .kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
     }
     .kpi {
-      background: var(--panel);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 15px 17px;
+      padding: 16px 18px;
       position: relative;
       overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.22s var(--ease), background-color 0.28s var(--ease);
+    }
+    .kpi:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
     }
     .kpi::before {
       content: "";
       position: absolute;
-      inset: 0 auto 0 0;
-      width: 3px;
+      inset: 0 0 auto 0;
+      height: 3px;
       background: var(--border-strong);
     }
-    .kpi.rev::before { background: var(--blue); }
-    .kpi.comm::before { background: var(--green); }
-    .kpi.bk::before { background: var(--accent); }
-    .kpi .label { font-size: 0.74rem; color: var(--muted); font-weight: 550; }
-    .kpi .value { font-size: 1.5rem; font-weight: 700; margin-top: 4px; letter-spacing: -0.02em; }
-    .kpi .sub { font-size: 0.71rem; color: var(--muted); margin-top: 2px; }
+    .kpi.rev::before { background: linear-gradient(90deg, var(--blue), #60a5fa); }
+    .kpi.comm::before { background: linear-gradient(90deg, var(--green), #34d399); }
+    .kpi.bk::before { background: linear-gradient(90deg, var(--accent), #fb923c); }
+    .kpi.ld::before { background: linear-gradient(90deg, var(--purple), #c4b5fd); }
+    .kpi.sr::before { background: linear-gradient(90deg, var(--amber), #fbbf24); }
+    .kpi .label { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+    .kpi .value {
+      font-size: 1.56rem;
+      font-weight: 750;
+      margin-top: 5px;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi .sub { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
     .kpi.rev .value { color: var(--blue); }
     .kpi.comm .value { color: var(--green); }
 
+    /* Tabs & Export Bar */
     .view-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
     .tabs {
       display: inline-flex;
+      flex-wrap: wrap;
       gap: 4px;
-      background: var(--bg);
+      background: var(--surface-subtle);
       padding: 4px;
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-md);
       border: 1px solid var(--border);
     }
     .tabs button {
       background: transparent;
       border-color: transparent;
       color: var(--muted);
-      padding: 6px 12px;
-      font-size: 0.8rem;
+      padding: 7px 14px;
+      font-size: 0.81rem;
+      border-radius: 8px;
+      box-shadow: none;
     }
-    .tabs button:hover:not(.active) { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+    .tabs button:hover:not(.active) {
+      color: var(--text);
+      background: var(--surface-hover);
+      transform: none;
+      box-shadow: none;
+    }
     .tabs button.active {
       background: var(--accent);
       color: #fff;
+      box-shadow: 0 3px 10px rgba(249, 115, 22, 0.28);
     }
-    .export-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    .export-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     .chart-controls {
       display: flex;
@@ -637,13 +866,30 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .control-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .control-inline label {
+      margin: 0;
+      font-size: 0.74rem;
+      white-space: nowrap;
+    }
+    .control-inline select {
+      width: auto;
+      min-width: 150px;
+      padding: 6px 10px;
+      font-size: 0.79rem;
     }
     .segmented {
       display: inline-flex;
       flex-wrap: wrap;
-      gap: 4px;
-      background: var(--bg);
+      gap: 3px;
+      background: var(--surface-subtle);
       padding: 3px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
@@ -651,17 +897,92 @@
     .segmented button {
       background: transparent;
       border: none;
-      padding: 4px 10px;
-      font-size: 0.75rem;
+      padding: 5px 11px;
+      font-size: 0.76rem;
       color: var(--muted);
+      border-radius: 7px;
+      box-shadow: none;
+    }
+    .segmented button:hover:not(.active) {
+      color: var(--text);
+      background: var(--surface-hover);
+      transform: none;
+      box-shadow: none;
     }
     .segmented button.active {
-      background: var(--panel-hover);
+      background: var(--surface);
       color: var(--text);
+      box-shadow: var(--shadow-sm);
     }
 
-    .chart-wrap { position: relative; height: 340px; width: 100%; }
+    .chart-wrap { position: relative; height: 350px; width: 100%; }
 
+    /* Pie Chart Layout */
+    .pie-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) minmax(260px, 1fr);
+      gap: 20px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .pie-layout { grid-template-columns: 1fr; }
+    }
+    .pie-canvas-wrap {
+      position: relative;
+      height: 330px;
+      width: 100%;
+    }
+    .pie-legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 330px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .pie-legend-item {
+      display: grid;
+      grid-template-columns: 12px 1fr auto auto;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.81rem;
+      transition: transform 0.16s var(--ease), border-color 0.16s var(--ease);
+    }
+    .pie-legend-item:hover {
+      transform: translateX(3px);
+      border-color: var(--border-strong);
+    }
+    .pie-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .pie-name {
+      color: var(--text);
+      font-weight: 550;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .pie-val {
+      color: var(--text-soft);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+    .pie-pct {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.75rem;
+      min-width: 48px;
+      text-align: right;
+    }
+
+    /* Table View */
     .table-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -670,44 +991,45 @@
       gap: 10px;
       margin-bottom: 10px;
     }
-    .table-search { max-width: 300px; }
-    .table-meta { font-size: 0.76rem; color: var(--muted); }
-
+    .table-search { max-width: 310px; }
+    .table-meta { font-size: 0.77rem; color: var(--muted); }
     .table-wrap {
       overflow: auto;
-      max-height: 500px;
+      max-height: 510px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-md);
     }
     table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
     th, td {
-      padding: 8px 12px;
-      border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+      padding: 9px 13px;
+      border-bottom: 1px solid var(--border);
       text-align: left;
       white-space: nowrap;
     }
     th {
-      background: #0b1220;
+      background: var(--table-head-bg);
       position: sticky;
       top: 0;
       z-index: 2;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 650;
       cursor: pointer;
       user-select: none;
+      transition: color 0.15s var(--ease), background-color 0.15s var(--ease);
     }
-    th:hover { color: var(--text); background: #131e33; }
+    th:hover { color: var(--text); background: var(--surface-hover); }
     th .sort-ind { margin-left: 5px; font-size: 0.65rem; color: var(--accent); }
-    tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+    tbody tr { transition: background-color 0.12s var(--ease); }
+    tbody tr:hover { background: var(--row-hover); }
     td.num { text-align: right; font-variant-numeric: tabular-nums; }
 
     .empty-state {
       text-align: center;
-      padding: 48px 20px;
+      padding: 52px 20px;
       color: var(--muted);
       font-size: 0.88rem;
     }
-    .empty-state strong { display: block; color: var(--text-soft); font-size: 0.96rem; margin-bottom: 6px; }
+    .empty-state strong { display: block; color: var(--text-soft); font-size: 0.98rem; margin-bottom: 6px; }
 
     .json-toolbar {
       display: flex;
@@ -719,47 +1041,70 @@
       color: var(--muted);
     }
     pre {
-      background: #0b1220;
+      background: var(--code-bg);
       border: 1px solid var(--border);
       padding: 14px;
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-md);
       overflow: auto;
       max-height: 460px;
       font-size: 0.78rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       margin: 0;
-      color: #e2e8f0;
+      color: var(--text);
     }
 
     .spinner {
       width: 14px;
       height: 14px;
-      border: 2px solid rgba(255, 255, 255, 0.3);
+      border: 2px solid rgba(255, 255, 255, 0.35);
       border-top-color: #fff;
       border-radius: 50%;
       animation: spin 0.7s linear infinite;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
 
+    /* Material Toast Notification */
     .toast {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
+      bottom: 24px;
+      right: 24px;
       z-index: 10000;
-      background: #0b1220;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      max-width: min(400px, calc(100vw - 32px));
+      background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      padding: 10px 14px;
-      font-size: 0.82rem;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-size: 0.84rem;
+      font-weight: 550;
+      box-shadow: var(--shadow-lg);
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(18px) scale(0.96);
       pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
+      transition: opacity 0.24s var(--ease), transform 0.28s var(--ease);
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
-    .toast.err { border-color: rgba(239, 68, 68, 0.6); color: #fecaca; }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .toast-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .toast.success { border-color: rgba(16, 185, 129, 0.50); }
+    .toast.success .toast-icon { background: var(--green-soft); color: var(--green); }
+    .toast.err { border-color: rgba(239, 68, 68, 0.55); }
+    .toast.err .toast-icon { background: var(--red-soft); color: var(--red); }
 
     /* Floating hover tooltip */
     #floatingTip {
@@ -767,30 +1112,42 @@
       z-index: 9999;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.12s ease;
+      transition: opacity 0.14s var(--ease);
       max-width: 280px;
-      background: #020617;
-      color: #f8fafc;
-      border: 1px solid #475569;
-      border-radius: 7px;
-      padding: 8px 10px;
+      background: var(--tip-bg);
+      color: var(--tip-text);
+      border: 1px solid var(--tip-border);
+      border-radius: 9px;
+      padding: 8px 11px;
       font-size: 0.74rem;
       line-height: 1.4;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      box-shadow: var(--shadow-lg);
     }
     #floatingTip.show { opacity: 1; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
   <!-- Login View -->
   <section id="loginView" class="login-screen">
+    <div class="login-theme-corner">
+      <button type="button" class="theme-toggle" id="btnThemeLogin" aria-label="Toggle light or dark theme" data-hint="Switch between light and dark theme."></button>
+    </div>
+
     <div class="login-card">
       <div class="login-brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="12" width="4" height="8" rx="1" fill="currentColor" stroke="none"></rect>
-            <rect x="10" y="8" width="4" height="12" rx="1" fill="currentColor" stroke="none"></rect>
-            <rect x="17" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"></rect>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="12" width="4" height="8" rx="1" fill="currentColor"></rect>
+            <rect x="10" y="8" width="4" height="12" rx="1" fill="currentColor"></rect>
+            <rect x="17" y="4" width="4" height="16" rx="1" fill="currentColor"></rect>
           </svg>
         </div>
         <div>
@@ -816,7 +1173,7 @@
           </div>
         </div>
 
-        <button type="submit" class="primary" id="btnLogin" style="width:100%; height:42px; margin-top:4px;">
+        <button type="submit" class="primary" id="btnLogin" style="width:100%; height:44px; margin-top:6px;">
           Sign In
         </button>
       </form>
@@ -830,10 +1187,10 @@
     <header>
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="12" width="4" height="8" rx="1" fill="currentColor" stroke="none"></rect>
-            <rect x="10" y="8" width="4" height="12" rx="1" fill="currentColor" stroke="none"></rect>
-            <rect x="17" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"></rect>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="12" width="4" height="8" rx="1" fill="currentColor"></rect>
+            <rect x="10" y="8" width="4" height="12" rx="1" fill="currentColor"></rect>
+            <rect x="17" y="4" width="4" height="16" rx="1" fill="currentColor"></rect>
           </svg>
         </div>
         <div>
@@ -848,12 +1205,13 @@
         </span>
         <button type="button" id="btnPing" data-hint="Verify that the server is reachable.">Check Connection</button>
         <button type="button" class="ghost" id="btnLogout" data-hint="Clear your current session and return to the sign-in screen.">Sign Out</button>
+        <button type="button" class="theme-toggle" id="btnThemeApp" aria-label="Toggle light or dark theme" data-hint="Switch between light and dark theme."></button>
       </div>
     </header>
 
     <main>
       <!-- Main Query Card -->
-      <div class="card">
+      <div class="card stagger-1">
         <div class="card-header">
           <h2 class="card-title"><span class="step-num">1</span> Build Your Report Query</h2>
           <span class="lag-note" id="lagNote"></span>
@@ -903,7 +1261,7 @@
           </div>
 
           <div>
-            <button type="button" class="primary" id="btnFetch" style="width:100%; height:38px;" data-hint="Load report data for the selected dates and filters.">
+            <button type="button" class="primary" id="btnFetch" style="width:100%; height:40px;" data-hint="Load report data for the selected dates and filters.">
               <span id="fetchBtnText">Fetch Report</span>
             </button>
           </div>
@@ -1041,7 +1399,7 @@
       </div>
 
       <!-- Status + Pagination Strip -->
-      <div id="statusBar" class="status-strip">
+      <div id="statusBar" class="status-strip stagger-2">
         <span id="statusText">Ready. Select a report and click <strong>Fetch Report</strong>.</span>
         <div class="pagination-bar" id="paginationBar" style="display:none;">
           <span id="pageSummary"></span>
@@ -1052,7 +1410,7 @@
       </div>
 
       <!-- KPI Cards -->
-      <div class="kpis">
+      <div class="kpis stagger-3">
         <div class="kpi rev" data-hint="Total revenue across the currently loaded rows.">
           <div class="label">Total Revenue</div>
           <div class="value" id="kpiRevenue">$0.00</div>
@@ -1068,12 +1426,12 @@
           <div class="value" id="kpiBookings">0</div>
           <div class="sub">Confirmed / tracked</div>
         </div>
-        <div class="kpi" data-hint="Total leads / click-outs in the currently loaded report.">
+        <div class="kpi ld" data-hint="Total leads / click-outs in the currently loaded report.">
           <div class="label">Leads</div>
           <div class="value" id="kpiLeads">0</div>
           <div class="sub">Click-outs</div>
         </div>
-        <div class="kpi" data-hint="Total searches across the currently loaded rows.">
+        <div class="kpi sr" data-hint="Total searches across the currently loaded rows.">
           <div class="label">Searches</div>
           <div class="value" id="kpiSearches">0</div>
           <div class="sub">Search queries</div>
@@ -1081,10 +1439,11 @@
       </div>
 
       <!-- Results Card -->
-      <div class="card">
+      <div class="card stagger-4">
         <div class="view-bar">
           <div class="tabs">
             <button type="button" class="active" data-tab="chartView" data-hint="View trends plotted by date.">Chart View</button>
+            <button type="button" data-tab="pieView" data-hint="View proportional breakdown as a pie or doughnut chart.">Pie Chart</button>
             <button type="button" data-tab="tableView" data-hint="Search, sort, and inspect all loaded rows.">Table View <span id="tabRowCount"></span></button>
             <button type="button" data-tab="jsonView" data-hint="View or copy the loaded data in JSON format.">Raw JSON</button>
           </div>
@@ -1096,7 +1455,7 @@
         </div>
 
         <!-- Chart View -->
-        <div id="chartView">
+        <div id="chartView" class="view-panel active-panel">
           <div class="chart-controls">
             <div class="segmented" id="chartMetricGroup">
               <button type="button" class="active" data-metric="money" data-hint="Plot Revenue and Commission ($) by date.">Revenue &amp; Commission</button>
@@ -1116,8 +1475,39 @@
           <div class="chart-wrap" id="chartWrap" style="display:none;"><canvas id="dateChart"></canvas></div>
         </div>
 
+        <!-- Pie Chart View -->
+        <div id="pieView" class="view-panel" style="display:none;">
+          <div class="chart-controls">
+            <div class="control-inline">
+              <label for="pieGroupBy">Group By</label>
+              <select id="pieGroupBy" data-hint="Choose which category to slice the pie chart by."></select>
+              <label for="pieMetric">Metric</label>
+              <select id="pieMetric" data-hint="Choose which value to measure across slices.">
+                <option value="revenue">Revenue ($)</option>
+                <option value="commission">Commission ($)</option>
+                <option value="bookings">Bookings</option>
+                <option value="leads">Leads</option>
+                <option value="searches">Searches</option>
+                <option value="rows">Row Count</option>
+              </select>
+            </div>
+            <div class="segmented" id="pieTypeGroup">
+              <button type="button" class="active" data-pietype="doughnut" data-hint="Display as a modern doughnut chart.">Doughnut</button>
+              <button type="button" data-pietype="pie" data-hint="Display as a classic solid pie chart.">Pie</button>
+            </div>
+          </div>
+          <div id="pieEmpty" class="empty-state">
+            <strong>No pie chart data yet</strong>
+            Click <b>Fetch Report</b> to visualize proportional breakdowns.
+          </div>
+          <div id="pieLayout" class="pie-layout" style="display:none;">
+            <div class="pie-canvas-wrap"><canvas id="pieChart"></canvas></div>
+            <div class="pie-legend-list" id="pieLegendList"></div>
+          </div>
+        </div>
+
         <!-- Table View -->
-        <div id="tableView" style="display:none;">
+        <div id="tableView" class="view-panel" style="display:none;">
           <div class="table-toolbar">
             <input id="tableSearch" class="table-search" type="search" placeholder="Search rows (country, label, hotel, date...)" data-hint="Filter loaded rows instantly without fetching again." />
             <div style="display:flex; gap:10px; align-items:center;">
@@ -1135,7 +1525,7 @@
         </div>
 
         <!-- Raw JSON View -->
-        <div id="jsonView" style="display:none;">
+        <div id="jsonView" class="view-panel" style="display:none;">
           <div class="json-toolbar">
             <span id="jsonMeta">No data loaded yet.</span>
             <button type="button" class="ghost sm" id="btnCopyJson" disabled data-hint="Copy the JSON data to your clipboard.">Copy JSON</button>
@@ -1147,12 +1537,20 @@
   </div>
 
   <div id="floatingTip" role="tooltip"></div>
-  <div id="toast" class="toast" role="status"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-icon" id="toastIcon">i</span>
+    <span id="toastMsg"></span>
+  </div>
 
   <script>
     const SESSION_KEY = 'report_dashboard_session';
+    const THEME_KEY = 'report_dashboard_theme';
     const SESSION_TTL_MS = 2 * 60 * 60 * 1000; // 2 hours
     const DEFAULT_INTEGRATION_CODES = ['kan_235981_590725', 'kan_235981_592713'];
+    const PIE_COLORS = [
+      '#f97316', '#38bdf8', '#10b981', '#a78bfa', '#f59e0b',
+      '#ec4899', '#14b8a6', '#6366f1', '#ef4444', '#84cc16'
+    ];
 
     const ENDPOINT_INFO = {
       '/api/performance': {
@@ -1207,13 +1605,17 @@
       }
     };
 
+    const SUN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>';
+    const MOON_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+
     const $ = (id) => document.getElementById(id);
 
     // Session & App State
-    let activeSession = null; // { url, key, expiresAt }
+    let activeSession = null;
     let sessionInterval = null;
     let expiryTimeout = null;
     let chartInstance = null;
+    let pieChartInstance = null;
     let lastRows = [];
     let lastFlatRows = [];
     let lastCols = [];
@@ -1224,22 +1626,60 @@
     let sortState = { col: null, dir: 'asc' };
     let chartMetric = 'money';
     let chartType = 'line';
+    let pieType = 'doughnut';
     let isFetching = false;
     let toastTimer = null;
 
-    // Integration Codes State (empty selection by default)
     let customIntegrationCodes = [];
     let selectedIntegrationCodes = new Set();
 
     // ------------------------------------------------------------------
+    // Theme Toggle (Dark / Light)
+    // ------------------------------------------------------------------
+    function getThemeVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function applyTheme(theme) {
+      const mode = theme === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', mode);
+      localStorage.setItem(THEME_KEY, mode);
+      const icon = mode === 'dark' ? SUN_ICON : MOON_ICON;
+      const hint = mode === 'dark' ? 'Switch to light theme.' : 'Switch to dark theme.';
+      ['btnThemeLogin', 'btnThemeApp'].forEach((id) => {
+        const el = $(id);
+        if (!el) return;
+        el.innerHTML = icon;
+        el.setAttribute('data-hint', hint);
+      });
+      if (lastRows.length) {
+        renderChart();
+        renderPieChart();
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    }
+
+    $('btnThemeLogin').onclick = toggleTheme;
+    $('btnThemeApp').onclick = toggleTheme;
+    applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+
+    // ------------------------------------------------------------------
     // Toast & Floating Tooltip
     // ------------------------------------------------------------------
-    function showToast(msg, isErr = false) {
+    function showToast(msg, variant = 'info') {
       const el = $('toast');
-      el.textContent = msg;
-      el.className = 'toast show' + (isErr ? ' err' : '');
+      const iconEl = $('toastIcon');
+      // Back-compat if boolean passed
+      const type = variant === true ? 'err' : (variant === false ? 'info' : variant);
+      iconEl.textContent = type === 'success' ? '✓' : (type === 'err' ? '!' : 'i');
+      $('toastMsg').textContent = msg;
+      el.className = 'toast show' + (type === 'err' ? ' err' : (type === 'success' ? ' success' : ''));
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3400);
     }
 
     const tipEl = $('floatingTip');
@@ -1261,6 +1701,28 @@
     });
     document.addEventListener('scroll', hideTip, true);
     document.addEventListener('click', hideTip);
+
+    // ------------------------------------------------------------------
+    // Animated KPI Counter
+    // ------------------------------------------------------------------
+    function animateNumber(el, target, formatter, duration = 520) {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el.textContent = formatter(target);
+        return;
+      }
+      const start = Number(el.dataset.val || 0);
+      const t0 = performance.now();
+      el.dataset.val = String(target);
+      function tick(now) {
+        const p = Math.min(1, (now - t0) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const cur = start + (target - start) * eased;
+        el.textContent = formatter(cur);
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = formatter(target);
+      }
+      requestAnimationFrame(tick);
+    }
 
     // ------------------------------------------------------------------
     // Session Management (2-hour automatic expiry)
@@ -1305,8 +1767,7 @@
       const totalMins = Math.max(0, Math.ceil(ms / 60000));
       const h = Math.floor(totalMins / 60);
       const m = totalMins % 60;
-      if (h > 0) return `${h}h ${String(m).padStart(2, '0')}m`;
-      return `${m}m`;
+      return h > 0 ? `${h}h ${String(m).padStart(2, '0')}m` : `${m}m`;
     }
 
     function updateSessionPill() {
@@ -1344,9 +1805,14 @@
       sortState = { col: null, dir: 'asc' };
 
       if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
+      if (pieChartInstance) { pieChartInstance.destroy(); pieChartInstance = null; }
       $('chartEmpty').innerHTML = '<strong>No chart data yet</strong>Choose your report and date range above, then click <b>Fetch Report</b>.';
       $('chartEmpty').style.display = 'block';
       $('chartWrap').style.display = 'none';
+      $('pieEmpty').style.display = 'block';
+      $('pieLayout').style.display = 'none';
+      $('pieLegendList').innerHTML = '';
+      $('pieGroupBy').innerHTML = '';
       $('tableEmpty').style.display = 'block';
       $('tableWrap').style.display = 'none';
       $('tableSearch').value = '';
@@ -1360,6 +1826,9 @@
       $('btnCopyJson').disabled = true;
       $('paginationBar').style.display = 'none';
 
+      ['kpiRevenue', 'kpiCommission', 'kpiBookings', 'kpiLeads', 'kpiSearches'].forEach((id) => {
+        $(id).dataset.val = '0';
+      });
       $('kpiRevenue').textContent = '$0.00';
       $('kpiCommission').textContent = '$0.00';
       $('kpiRevSub').textContent = 'Across 0 rows';
@@ -1437,6 +1906,7 @@
       if (!/^https?:\/\/.+/i.test(url)) {
         errEl.textContent = 'Please enter a valid Server URL starting with https:// or http://.';
         errEl.classList.add('show');
+        showToast('Invalid Server URL format.', 'err');
         return;
       }
       if (!key) {
@@ -1464,20 +1934,24 @@
         $('loginKey').value = '';
         showAppView();
         setStatus('Signed in and connected. Select a report and click <strong>Fetch Report</strong>.', 'ok');
-        showToast('Signed in successfully.');
+        showToast('Signed in successfully.', 'success');
       } catch (err) {
         const msg = (err.message || '').includes('Failed to fetch')
           ? 'Unable to reach the server. Please check the Server URL and try again.'
           : (err.message || 'Sign-in failed. Please try again.');
         errEl.textContent = msg;
         errEl.classList.add('show');
+        showToast(msg, 'err');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Sign In';
       }
     });
 
-    $('btnLogout').onclick = () => endSession('You have been signed out.');
+    $('btnLogout').onclick = () => {
+      endSession('You have been signed out.');
+      showToast('Signed out.', 'info');
+    };
 
     // ------------------------------------------------------------------
     // Integration Codes Multi-Select & Custom Add
@@ -1550,7 +2024,7 @@
       inp.value = '';
       renderIntegrationChips();
       updateActiveFilterCount();
-      if (added) showToast(`Added integration code${added > 1 ? 's' : ''}.`);
+      if (added) showToast(`Added integration code${added > 1 ? 's' : ''}.`, 'success');
     }
 
     $('btnAddIntegration').onclick = addCustomIntegrationCode;
@@ -1682,7 +2156,7 @@
 
     $('btnClearFilters').onclick = () => {
       resetFiltersToDefault();
-      showToast('Filters cleared.');
+      showToast('Filters cleared.', 'info');
     };
 
     renderIntegrationChips();
@@ -1695,9 +2169,14 @@
       btn.onclick = () => {
         document.querySelectorAll('.tabs button').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        ['chartView', 'tableView', 'jsonView'].forEach((id) => {
-          $(id).style.display = btn.dataset.tab === id ? 'block' : 'none';
+        ['chartView', 'pieView', 'tableView', 'jsonView'].forEach((id) => {
+          const panel = $(id);
+          const show = btn.dataset.tab === id;
+          panel.style.display = show ? 'block' : 'none';
+          panel.classList.toggle('active-panel', show);
         });
+        if (btn.dataset.tab === 'pieView' && lastRows.length) renderPieChart();
+        if (btn.dataset.tab === 'chartView' && lastRows.length) renderChart();
       };
     });
 
@@ -1719,6 +2198,18 @@
       };
     });
 
+    document.querySelectorAll('#pieTypeGroup button').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('#pieTypeGroup button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        pieType = btn.dataset.pietype;
+        renderPieChart();
+      };
+    });
+
+    $('pieGroupBy').addEventListener('change', renderPieChart);
+    $('pieMetric').addEventListener('change', renderPieChart);
+
     // ------------------------------------------------------------------
     // Helpers
     // ------------------------------------------------------------------
@@ -1737,7 +2228,7 @@
 
     function setStatus(htmlOrText, tone = '') {
       const strip = $('statusBar');
-      strip.className = 'status-strip' + (tone ? ' ' + tone : '');
+      strip.className = 'status-strip stagger-2' + (tone ? ' ' + tone : '');
       $('statusText').innerHTML = htmlOrText;
     }
 
@@ -1876,9 +2367,11 @@
         await callApi('/api/ping');
         const ms = Math.round(performance.now() - t0);
         setStatus(`Server is online (${ms}ms).`, 'ok');
-        showToast(`Connected (${ms}ms).`);
+        showToast(`Connected (${ms}ms).`, 'success');
       } catch (e) {
-        setStatus(escapeHtml(friendlyError(e)), 'err');
+        const msg = friendlyError(e);
+        if (activeSession) setStatus(escapeHtml(msg), 'err');
+        showToast(msg, 'err');
       }
     };
 
@@ -1886,11 +2379,15 @@
       const s = $('startDate').value;
       const e = $('endDate').value;
       if (!s || !e) {
-        setStatus('Please select both a Start Date and an End Date.', 'err');
+        const msg = 'Please select both a Start Date and an End Date.';
+        setStatus(msg, 'err');
+        showToast(msg, 'err');
         return false;
       }
       if (s > e) {
-        setStatus('Start Date cannot be after End Date.', 'err');
+        const msg = 'Start Date cannot be after End Date.';
+        setStatus(msg, 'err');
+        showToast(msg, 'err');
         return false;
       }
       return true;
@@ -1916,8 +2413,11 @@
         lastPagination = pagination;
 
         applyData(rows, endpoint, pagination, `Loaded <strong>${rows.length.toLocaleString()}</strong> row${rows.length === 1 ? '' : 's'} from <strong>${escapeHtml(reportLabel(endpoint))}</strong> in ${elapsed}s.`);
+        showToast(`Loaded ${rows.length.toLocaleString()} row${rows.length === 1 ? '' : 's'} in ${elapsed}s.`, 'success');
       } catch (e) {
-        if (activeSession) setStatus(escapeHtml(friendlyError(e)), 'err');
+        const msg = friendlyError(e);
+        if (activeSession) setStatus(escapeHtml(msg), 'err');
+        showToast(msg, 'err');
       } finally {
         setFetchingState(false);
       }
@@ -1963,9 +2463,11 @@
         lastPagination = latestMeta ? { ...latestMeta, CurrentPage: 1, TotalPages: 1, AllPagesLoaded: true } : null;
 
         applyData(allRows, endpoint, lastPagination, `Loaded <strong>all ${allRows.length.toLocaleString()}</strong> rows across ${totalPages} page${totalPages === 1 ? '' : 's'} from <strong>${escapeHtml(reportLabel(endpoint))}</strong> in ${elapsed}s.`);
-        showToast(`Loaded all ${allRows.length.toLocaleString()} rows.`);
+        showToast(`Loaded all ${allRows.length.toLocaleString()} rows in ${elapsed}s.`, 'success');
       } catch (e) {
-        if (activeSession) setStatus(escapeHtml(friendlyError(e)), 'err');
+        const msg = friendlyError(e);
+        if (activeSession) setStatus(escapeHtml(msg), 'err');
+        showToast(msg, 'err');
       } finally {
         setFetchingState(false);
       }
@@ -1981,7 +2483,7 @@
     $('btnFetchAllPages').onclick = fetchAllPages;
 
     // ------------------------------------------------------------------
-    // Rendering: KPIs, Chart, Table, JSON
+    // Rendering: KPIs, Chart, Pie Chart, Table, JSON
     // ------------------------------------------------------------------
     function applyData(rows, endpoint, pagination, statusHtml) {
       lastRows = rows;
@@ -2005,13 +2507,13 @@
       }
       if (totalLeads === 0 && endpoint.includes('/leads')) totalLeads = rows.length;
 
-      $('kpiRevenue').textContent = '$' + totalRev.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      $('kpiCommission').textContent = '$' + totalComm.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      animateNumber($('kpiRevenue'), totalRev, (v) => '$' + v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+      animateNumber($('kpiCommission'), totalComm, (v) => '$' + v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+      animateNumber($('kpiBookings'), totalBookings, (v) => Math.round(v).toLocaleString());
+      animateNumber($('kpiLeads'), totalLeads, (v) => Math.round(v).toLocaleString());
+      animateNumber($('kpiSearches'), totalSearches, (v) => Math.round(v).toLocaleString());
       $('kpiRevSub').textContent = `Across ${rows.length.toLocaleString()} row${rows.length === 1 ? '' : 's'}`;
       $('kpiCommSub').textContent = totalRev > 0 ? `${((totalComm / totalRev) * 100).toFixed(1)}% of revenue` : (endpoint.includes('/leads') || endpoint === '/api/searches' ? 'N/A for this report' : '—');
-      $('kpiBookings').textContent = totalBookings.toLocaleString();
-      $('kpiLeads').textContent = totalLeads.toLocaleString();
-      $('kpiSearches').textContent = totalSearches.toLocaleString();
 
       const pBar = $('paginationBar');
       if (pagination && !pagination.AllPagesLoaded) {
@@ -2030,6 +2532,8 @@
       $('rawJson').textContent = JSON.stringify(rows, null, 2);
       $('jsonMeta').textContent = `${rows.length.toLocaleString()} row${rows.length === 1 ? '' : 's'} · ${(JSON.stringify(rows).length / 1024).toFixed(1)} KB`;
 
+      populatePieControls(endpoint, totalRev, totalComm, totalBookings, totalLeads, totalSearches);
+
       if (endpoint.includes('/leads') && chartMetric === 'money') {
         selectChartMetric('leads');
       } else if (endpoint === '/api/searches' && chartMetric === 'money') {
@@ -2040,6 +2544,7 @@
         renderChart();
       }
 
+      renderPieChart();
       renderTable();
       setStatus(statusHtml, 'ok');
     }
@@ -2076,7 +2581,7 @@
 
       const labels = Object.keys(byDate).sort();
       if (labels.length === 1 && labels[0] === 'Unknown') {
-        empty.innerHTML = '<strong>No date column available in this report</strong>Include <b>Date</b> under Group By or inspect the data in <b>Table View</b>.';
+        empty.innerHTML = '<strong>No date column available in this report</strong>Include <b>Date</b> under Group By or inspect the data in <b>Pie Chart</b> / <b>Table View</b>.';
         empty.style.display = 'block';
         wrap.style.display = 'none';
         if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
@@ -2095,16 +2600,20 @@
             label: 'Revenue ($)',
             data: labels.map((d) => +byDate[d].rev.toFixed(2)),
             borderColor: '#38bdf8',
-            backgroundColor: chartType === 'bar' ? 'rgba(56,189,248,0.7)' : 'rgba(56,189,248,0.14)',
-            tension: 0.25,
+            backgroundColor: chartType === 'bar' ? 'rgba(56,189,248,0.78)' : 'rgba(56,189,248,0.16)',
+            borderWidth: chartType === 'bar' ? 0 : 2.5,
+            borderRadius: chartType === 'bar' ? 6 : 0,
+            tension: 0.32,
             fill: chartType === 'line'
           },
           {
             label: 'Commission ($)',
             data: labels.map((d) => +byDate[d].comm.toFixed(2)),
             borderColor: '#10b981',
-            backgroundColor: chartType === 'bar' ? 'rgba(16,185,129,0.75)' : 'rgba(16,185,129,0.14)',
-            tension: 0.25,
+            backgroundColor: chartType === 'bar' ? 'rgba(16,185,129,0.78)' : 'rgba(16,185,129,0.16)',
+            borderWidth: chartType === 'bar' ? 0 : 2.5,
+            borderRadius: chartType === 'bar' ? 6 : 0,
+            tension: 0.32,
             fill: chartType === 'line'
           }
         ];
@@ -2113,8 +2622,10 @@
           label: 'Bookings',
           data: labels.map((d) => byDate[d].bookings),
           borderColor: '#f97316',
-          backgroundColor: chartType === 'bar' ? 'rgba(249,115,22,0.75)' : 'rgba(249,115,22,0.15)',
-          tension: 0.25,
+          backgroundColor: chartType === 'bar' ? 'rgba(249,115,22,0.80)' : 'rgba(249,115,22,0.16)',
+          borderWidth: chartType === 'bar' ? 0 : 2.5,
+          borderRadius: chartType === 'bar' ? 6 : 0,
+          tension: 0.32,
           fill: chartType === 'line'
         }];
       } else if (chartMetric === 'leads') {
@@ -2122,8 +2633,10 @@
           label: 'Leads',
           data: labels.map((d) => byDate[d].leads),
           borderColor: '#a78bfa',
-          backgroundColor: chartType === 'bar' ? 'rgba(167,139,250,0.75)' : 'rgba(167,139,250,0.15)',
-          tension: 0.25,
+          backgroundColor: chartType === 'bar' ? 'rgba(167,139,250,0.80)' : 'rgba(167,139,250,0.16)',
+          borderWidth: chartType === 'bar' ? 0 : 2.5,
+          borderRadius: chartType === 'bar' ? 6 : 0,
+          tension: 0.32,
           fill: chartType === 'line'
         }];
       } else {
@@ -2131,11 +2644,19 @@
           label: 'Searches',
           data: labels.map((d) => byDate[d].searches),
           borderColor: '#f59e0b',
-          backgroundColor: chartType === 'bar' ? 'rgba(245,158,11,0.75)' : 'rgba(245,158,11,0.15)',
-          tension: 0.25,
+          backgroundColor: chartType === 'bar' ? 'rgba(245,158,11,0.80)' : 'rgba(245,158,11,0.16)',
+          borderWidth: chartType === 'bar' ? 0 : 2.5,
+          borderRadius: chartType === 'bar' ? 6 : 0,
+          tension: 0.32,
           fill: chartType === 'line'
         }];
       }
+
+      const tickColor = getThemeVar('--chart-tick');
+      const gridColor = getThemeVar('--chart-grid');
+      const legendColor = getThemeVar('--chart-legend');
+      const tipBg = getThemeVar('--chart-tooltip-bg');
+      const tipBorder = getThemeVar('--chart-tooltip-border');
 
       const ctx = $('dateChart').getContext('2d');
       if (chartInstance) chartInstance.destroy();
@@ -2145,13 +2666,16 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          animation: { duration: 480, easing: 'easeOutQuart' },
           interaction: { mode: 'index', intersect: false },
           plugins: {
-            legend: { labels: { color: '#e2e8f0', boxWidth: 12 } },
+            legend: { labels: { color: legendColor, boxWidth: 12, usePointStyle: true } },
             tooltip: {
-              backgroundColor: '#020617',
-              borderColor: '#475569',
+              backgroundColor: tipBg,
+              borderColor: tipBorder,
               borderWidth: 1,
+              padding: 10,
+              cornerRadius: 8,
               callbacks: {
                 label: (item) => {
                   const v = Number(item.raw || 0);
@@ -2163,20 +2687,199 @@
             }
           },
           scales: {
-            x: { ticks: { color: '#94a3b8', maxRotation: 45 }, grid: { color: 'rgba(51,65,85,0.4)' } },
+            x: { ticks: { color: tickColor, maxRotation: 45 }, grid: { color: gridColor } },
             y: {
               beginAtZero: true,
               ticks: {
-                color: '#94a3b8',
+                color: tickColor,
                 callback: (v) => isMoney ? '$' + Number(v).toLocaleString() : Number(v).toLocaleString()
               },
-              grid: { color: 'rgba(51,65,85,0.55)' }
+              grid: { color: gridColor }
             }
           }
         }
       });
     }
 
+    // ------------------------------------------------------------------
+    // Pie Chart View
+    // ------------------------------------------------------------------
+    function isLikelyMetricCol(col) {
+      return /(revenue|commission|booking|lead|search|visit|price|amount|cost|value|count|click|id$|time|timestamp|url|link)/i.test(col);
+    }
+
+    function populatePieControls(endpoint, totalRev, totalComm, totalBookings, totalLeads, totalSearches) {
+      const sel = $('pieGroupBy');
+      const prev = sel.value;
+
+      const preferred = [
+        'verticalCode', 'VerticalCode', 'vertical', 'Vertical', 'vertical_name',
+        'clientCountry', 'ClientCountry', 'clientCountryCode', 'country',
+        'hotelCountry', 'HotelCountry', 'hotelCountryCode',
+        'deviceCategory', 'DeviceCategory', 'device', 'Device',
+        'label', 'Label', 'providerCode', 'ProviderCode', 'provider',
+        'integrationCode', 'IntegrationCode', 'languageCode', 'LanguageCode',
+        'date', 'Date'
+      ];
+
+      const catCols = [];
+      for (const p of preferred) {
+        const match = lastCols.find((c) => c.toLowerCase() === p.toLowerCase());
+        if (match && !catCols.includes(match)) catCols.push(match);
+      }
+      for (const c of lastCols) {
+        if (catCols.includes(c) || isLikelyMetricCol(c)) continue;
+        const sample = lastFlatRows.find((r) => r[c] !== undefined && r[c] !== null && r[c] !== '');
+        if (sample && typeof sample[c] !== 'number') {
+          catCols.push(c);
+          if (catCols.length >= 16) break;
+        }
+      }
+      if (!catCols.length) catCols.push(...lastCols.slice(0, 8));
+
+      sel.innerHTML = catCols.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      if (prev && catCols.includes(prev)) sel.value = prev;
+
+      // Auto-select most informative metric
+      const mSel = $('pieMetric');
+      if (totalRev > 0) mSel.value = 'revenue';
+      else if (totalComm > 0) mSel.value = 'commission';
+      else if (totalBookings > 0) mSel.value = 'bookings';
+      else if (endpoint.includes('/leads') || totalLeads > 0) mSel.value = 'leads';
+      else if (totalSearches > 0) mSel.value = 'searches';
+      else mSel.value = 'rows';
+    }
+
+    function getPieMetricValue(rawRow, metric) {
+      if (metric === 'revenue') return getNumField(rawRow, ['revenue', 'Revenue', 'localisedBookingValue']);
+      if (metric === 'commission') return getNumField(rawRow, ['commission', 'Commission']);
+      if (metric === 'bookings') return getNumField(rawRow, ['bookings', 'Bookings']);
+      if (metric === 'leads') {
+        const ld = getNumField(rawRow, ['leads', 'Leads']);
+        return (ld === 0 && lastEndpoint.includes('/leads')) ? 1 : ld;
+      }
+      if (metric === 'searches') return getNumField(rawRow, ['searches', 'Searches']);
+      return 1;
+    }
+
+    function formatPieValue(v, metric) {
+      if (metric === 'revenue' || metric === 'commission') {
+        return '$' + v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      return Math.round(v).toLocaleString();
+    }
+
+    function renderPieChart() {
+      const empty = $('pieEmpty');
+      const layout = $('pieLayout');
+      const groupCol = $('pieGroupBy').value;
+      const metric = $('pieMetric').value;
+
+      if (!lastRows.length || !groupCol) {
+        empty.innerHTML = '<strong>No pie chart data yet</strong>Click <b>Fetch Report</b> to visualize proportional breakdowns.';
+        empty.style.display = 'block';
+        layout.style.display = 'none';
+        if (pieChartInstance) { pieChartInstance.destroy(); pieChartInstance = null; }
+        return;
+      }
+
+      const totals = new Map();
+      lastFlatRows.forEach((flat, idx) => {
+        const raw = lastRows[idx];
+        let key = flat[groupCol];
+        if (key === undefined || key === null || String(key).trim() === '') key = '(Unspecified)';
+        else if (/date/i.test(groupCol)) key = String(key).slice(0, 10);
+        else key = String(key);
+        const val = getPieMetricValue(raw, metric);
+        totals.set(key, (totals.get(key) || 0) + val);
+      });
+
+      const entries = [...totals.entries()]
+        .filter(([, v]) => v > 0)
+        .sort((a, b) => b[1] - a[1]);
+
+      if (!entries.length) {
+        empty.innerHTML = `<strong>No positive values for "${escapeHtml(metric)}"</strong>Try choosing another metric (like <b>Row Count</b> or <b>Leads</b>) or a different grouping.`;
+        empty.style.display = 'block';
+        layout.style.display = 'none';
+        if (pieChartInstance) { pieChartInstance.destroy(); pieChartInstance = null; }
+        return;
+      }
+
+      const maxSlices = 9;
+      let slices = entries.slice(0, maxSlices);
+      if (entries.length > maxSlices) {
+        const otherVal = entries.slice(maxSlices).reduce((sum, [, v]) => sum + v, 0);
+        slices.push([`Other (${entries.length - maxSlices})`, otherVal]);
+      }
+
+      const grandTotal = slices.reduce((sum, [, v]) => sum + v, 0);
+      const labels = slices.map(([k]) => k);
+      const values = slices.map(([, v]) => +v.toFixed(2));
+      const colors = slices.map((_, i) => PIE_COLORS[i % PIE_COLORS.length]);
+
+      empty.style.display = 'none';
+      layout.style.display = 'grid';
+
+      const surfaceColor = getThemeVar('--surface');
+      const tipBg = getThemeVar('--chart-tooltip-bg');
+      const tipBorder = getThemeVar('--chart-tooltip-border');
+
+      const ctx = $('pieChart').getContext('2d');
+      if (pieChartInstance) pieChartInstance.destroy();
+      pieChartInstance = new Chart(ctx, {
+        type: pieType,
+        data: {
+          labels,
+          datasets: [{
+            data: values,
+            backgroundColor: colors,
+            borderColor: surfaceColor,
+            borderWidth: 2,
+            hoverOffset: 10
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: pieType === 'doughnut' ? '58%' : '0%',
+          animation: { duration: 540, easing: 'easeOutQuart', animateRotate: true, animateScale: true },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: tipBg,
+              borderColor: tipBorder,
+              borderWidth: 1,
+              padding: 10,
+              cornerRadius: 8,
+              callbacks: {
+                label: (item) => {
+                  const v = Number(item.raw || 0);
+                  const pct = grandTotal > 0 ? ((v / grandTotal) * 100).toFixed(1) : '0.0';
+                  return ` ${item.label}: ${formatPieValue(v, metric)} (${pct}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      $('pieLegendList').innerHTML = slices.map(([name, val], i) => {
+        const pct = grandTotal > 0 ? ((val / grandTotal) * 100).toFixed(1) : '0.0';
+        return `
+          <div class="pie-legend-item">
+            <span class="pie-swatch" style="background:${colors[i]}"></span>
+            <span class="pie-name" title="${escapeHtml(name)}">${escapeHtml(name)}</span>
+            <span class="pie-val">${escapeHtml(formatPieValue(val, metric))}</span>
+            <span class="pie-pct">${pct}%</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ------------------------------------------------------------------
+    // Table View
+    // ------------------------------------------------------------------
     function getFilteredSortedRows() {
       const q = $('tableSearch').value.trim().toLowerCase();
       let rows = lastFlatRows;
@@ -2243,7 +2946,7 @@
 
       const tbody = document.querySelector('#dataTable tbody');
       if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="${lastCols.length}" style="text-align:center; padding:24px; color:#94a3b8;">No rows match "${escapeHtml(q)}".</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${lastCols.length}" style="text-align:center; padding:24px; color:var(--muted);">No rows match "${escapeHtml(q)}".</td></tr>`;
         return;
       }
 
@@ -2289,7 +2992,7 @@
 
     function exportRowsToCsv(rows, suffix = '') {
       if (!rows.length) {
-        showToast('No data to export.', true);
+        showToast('No data to export.', 'err');
         return;
       }
       const cols = lastCols.length ? lastCols : [...new Set(rows.flatMap(Object.keys))];
@@ -2300,7 +3003,7 @@
       const csv = '\uFEFF' + lines.join('\r\n');
       const filename = buildCsvFilename(suffix);
       triggerDownload(csv, filename);
-      showToast(`Downloaded ${rows.length.toLocaleString()} rows → ${filename}`);
+      showToast(`Downloaded ${rows.length.toLocaleString()} rows → ${filename}`, 'success');
     }
 
     $('btnDownloadCsv').onclick = () => {
@@ -2330,9 +3033,11 @@
         const filename = buildCsvFilename('_raw');
         triggerDownload('\uFEFF' + csvText, filename);
         setStatus(`Downloaded CSV from <strong>${escapeHtml(reportLabel(endpoint))}</strong>.`, 'ok');
-        showToast(`Downloaded ${filename}`);
+        showToast(`Downloaded ${filename}`, 'success');
       } catch (e) {
-        if (activeSession) setStatus(escapeHtml(friendlyError(e)), 'err');
+        const msg = friendlyError(e);
+        if (activeSession) setStatus(escapeHtml(msg), 'err');
+        showToast(msg, 'err');
       } finally {
         $('btnDownloadApiCsv').disabled = !activeSession;
       }
@@ -2341,9 +3046,9 @@
     $('btnCopyJson').onclick = async () => {
       try {
         await navigator.clipboard.writeText(JSON.stringify(lastRows, null, 2));
-        showToast('JSON copied to clipboard.');
+        showToast('JSON copied to clipboard.', 'success');
       } catch {
-        showToast('Could not copy JSON.', true);
+        showToast('Could not copy JSON.', 'err');
       }
     };
 
@@ -2364,5 +3069,3 @@
   </script>
 </body>
 </html>
-
-
