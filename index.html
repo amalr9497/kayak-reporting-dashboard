@@ -1466,6 +1466,139 @@
     .toast.err { border-color: rgba(239, 68, 68, 0.55); }
     .toast.err .toast-icon { background: var(--red-soft); color: var(--red); }
 
+    /* Top-level Navigation Switcher (Reports | Upload Log) */
+    .main-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .main-nav button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      box-shadow: none;
+    }
+    .main-nav button:hover:not(.active) {
+      background: var(--surface-hover);
+      color: var(--text);
+      transform: none;
+      box-shadow: none;
+    }
+    .main-nav button.active {
+      background: linear-gradient(135deg, var(--accent), #fb923c);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(249, 115, 22, 0.30);
+    }
+
+    /* Upload Log Specific Styles */
+    .log-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .log-controls-left,
+    .log-controls-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .log-tab-group {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+    .log-tab-group button {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+      padding: 7px 16px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+      box-shadow: none;
+    }
+    .log-tab-group button:hover:not(.active) {
+      color: var(--text);
+      background: var(--surface-hover);
+      transform: none;
+      box-shadow: none;
+    }
+    .log-tab-group button.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(249, 115, 22, 0.28);
+    }
+    .log-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .log-search { max-width: 300px; }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .status-badge.ok {
+      background: var(--green-soft);
+      color: var(--green-text);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .status-badge.err {
+      background: var(--red-soft);
+      color: var(--red-text);
+      border: 1px solid rgba(239, 68, 68, 0.38);
+    }
+    .status-badge.warn {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+    }
+    .color-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      color: var(--text-soft);
+    }
+    .color-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      flex-shrink: 0;
+    }
+
     /* Floating hover tooltip */
     #floatingTip {
       position: fixed;
@@ -1555,9 +1688,13 @@
         </div>
         <div>
           <h1>Report Dashboard</h1>
-          <div class="brand-sub">Performance, Transactions, Leads &amp; Searches</div>
+          <div class="brand-sub">Performance, Transactions, Leads &amp; Upload Logs</div>
         </div>
       </div>
+      <nav class="main-nav" aria-label="Dashboard sections">
+        <button type="button" class="active" data-mainview="reports" id="navReports" data-hint="View reporting analytics, charts, and CSV exports.">Reports</button>
+        <button type="button" data-mainview="uploadLog" id="navUploadLog" data-hint="View ADS Sheet Upload Log for Save360 and Tripsaver.">Upload Log</button>
+      </nav>
       <div class="toolbar-actions">
         <span id="sessionPill" class="session-pill" data-hint="Time remaining before you will need to sign in again.">
           <span class="dot"></span>
@@ -1570,6 +1707,7 @@
     </header>
 
     <main>
+      <div id="reportsSection" class="view-panel active-panel">
       <!-- Main Query Card -->
       <div class="card stagger-1">
         <div class="card-header">
@@ -1893,6 +2031,87 @@
           <pre id="rawJson">No data loaded yet.</pre>
         </div>
       </div>
+      </div>
+
+      <!-- Upload Log Section -->
+      <div id="uploadLogSection" class="view-panel" style="display:none;">
+        <div class="card">
+          <div class="log-controls">
+            <div class="log-controls-left">
+              <div class="log-tab-group" id="logTabGroup" role="tablist" aria-label="App sheet tabs">
+                <button type="button" class="active" data-logtab="Save360" role="tab" aria-selected="true" data-hint="View the Save360 upload log tab.">Save360</button>
+                <button type="button" data-logtab="Tripsaver" role="tab" aria-selected="false" data-hint="View the Tripsaver upload log tab.">Tripsaver</button>
+              </div>
+              <span class="lag-note" id="logLastSynced">Not loaded yet</span>
+            </div>
+            <div class="log-controls-right">
+              <button type="button" class="primary" id="btnRefreshLog" data-hint="Fetch the latest rows for the selected tab.">
+                <span id="refreshLogText">Refresh</span>
+              </button>
+              <button type="button" class="success" id="btnDownloadLogCsv" disabled data-hint="Download the displayed upload log rows as CSV.">⬇ Download CSV</button>
+            </div>
+          </div>
+
+          <div class="log-filter-bar">
+            <input id="logSearch" class="log-search" type="search" placeholder="Search date, status, details, colour..." data-hint="Filter upload log rows instantly." />
+            <div class="control-inline">
+              <label for="logStatusFilter">Status</label>
+              <select id="logStatusFilter" data-hint="Filter rows by run status.">
+                <option value="">All Statuses</option>
+                <option value="SUCCESS">SUCCESS</option>
+                <option value="ERROR">Errors / Other</option>
+              </select>
+              <span class="table-meta" id="logRowMeta">0 rows</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="logStatusBar" class="status-strip">
+          <span id="logStatusText">Select a tab and click <strong>Refresh</strong> to load the upload log.</span>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi bk" data-hint="Total upload log entries in this tab.">
+            <div class="label">Total Runs</div>
+            <div class="value" id="logKpiRuns">0</div>
+            <div class="sub" id="logKpiTabSub">Save360</div>
+          </div>
+          <div class="kpi comm" data-hint="Percentage of runs marked SUCCESS.">
+            <div class="label">Success Rate</div>
+            <div class="value" id="logKpiSuccess">0%</div>
+            <div class="sub" id="logKpiSuccessSub">0 successful</div>
+          </div>
+          <div class="kpi rev" data-hint="Total rows fetched across displayed runs.">
+            <div class="label">Rows Fetched</div>
+            <div class="value" id="logKpiFetched">0</div>
+            <div class="sub">Total fetched</div>
+          </div>
+          <div class="kpi ld" data-hint="Total rows appended across displayed runs.">
+            <div class="label">Rows Appended</div>
+            <div class="value" id="logKpiAppended">0</div>
+            <div class="sub">Total appended</div>
+          </div>
+          <div class="kpi sr" data-hint="Combined unmatched/invalid and duplicate order ID skips.">
+            <div class="label">Total Skipped</div>
+            <div class="value" id="logKpiSkipped">0</div>
+            <div class="sub" id="logKpiSkippedSub">0 unmatched · 0 dupes</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header" style="margin-bottom:12px;">
+            <h2 class="card-title">ADS Sheet Upload Log — <span id="logTableHeading">Save360</span></h2>
+            <span class="card-hint">Click any column header to sort</span>
+          </div>
+          <div id="logEmpty" class="empty-state">
+            <strong>No upload log entries loaded yet</strong>
+            Click <b>Refresh</b> to fetch the latest rows from this tab.
+          </div>
+          <div class="table-wrap" id="logTableWrap" style="display:none;">
+            <table id="logTable"><thead></thead><tbody></tbody></table>
+          </div>
+        </div>
+      </div>
     </main>
   </div>
 
@@ -1996,6 +2215,13 @@
     const customSelectRegistry = new Map();
     const customDateRegistry = new Map();
     let openPopover = null; // { trigger, el, close }
+
+    // Upload Log State
+    let activeMainView = 'reports';
+    let activeLogTab = 'Save360';
+    let uploadLogCache = {}; // { Save360: { headers, rows, syncedAt }, Tripsaver: ... }
+    let uploadLogSort = { col: null, dir: 'desc' };
+    let isLoadingLog = false;
 
     // ------------------------------------------------------------------
     // Theme Toggle (Dark / Light)
@@ -2203,6 +2429,7 @@
       setStatus('Ready. Select a report and click <strong>Fetch Report</strong>.');
 
       resetFiltersToDefault();
+      resetUploadLogState();
     }
 
     function showLoginView(noticeMsg = '', errorMsg = '') {
@@ -3883,6 +4110,290 @@
       if (openPopover.el.contains(e.target)) return;
       closeAllPopovers();
     }, true);
+
+    // ------------------------------------------------------------------
+    // Upload Log (Save360 / Tripsaver)
+    // ------------------------------------------------------------------
+    function setLogStatus(htmlOrText, tone = '') {
+      const strip = $('logStatusBar');
+      strip.className = 'status-strip' + (tone ? ' ' + tone : '');
+      $('logStatusText').innerHTML = htmlOrText;
+    }
+
+    function resetUploadLogState() {
+      uploadLogCache = {};
+      uploadLogSort = { col: null, dir: 'desc' };
+      activeLogTab = 'Save360';
+      activeMainView = 'reports';
+      $('navReports').classList.add('active');
+      $('navUploadLog').classList.remove('active');
+      $('reportsSection').style.display = 'block';
+      $('uploadLogSection').style.display = 'none';
+      document.querySelectorAll('#logTabGroup button').forEach((b) => {
+        const active = b.dataset.logtab === 'Save360';
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      $('logSearch').value = '';
+      $('logStatusFilter').value = '';
+      $('logLastSynced').textContent = 'Not loaded yet';
+      $('logRowMeta').textContent = '0 rows';
+      $('logTableHeading').textContent = 'Save360';
+      $('logEmpty').style.display = 'block';
+      $('logTableWrap').style.display = 'none';
+      $('btnDownloadLogCsv').disabled = true;
+      ['logKpiRuns', 'logKpiFetched', 'logKpiAppended', 'logKpiSkipped'].forEach((id) => {
+        $(id).dataset.val = '0';
+        $(id).textContent = '0';
+      });
+      $('logKpiSuccess').dataset.val = '0';
+      $('logKpiSuccess').textContent = '0%';
+      $('logKpiSuccessSub').textContent = '0 successful';
+      $('logKpiSkippedSub').textContent = '0 unmatched · 0 dupes';
+      setLogStatus('Select a tab and click <strong>Refresh</strong> to load the upload log.');
+      syncCustomSelect($('logStatusFilter'));
+    }
+
+    function switchMainView(view) {
+      activeMainView = view;
+      closeAllPopovers();
+      $('navReports').classList.toggle('active', view === 'reports');
+      $('navUploadLog').classList.toggle('active', view === 'uploadLog');
+      $('reportsSection').style.display = view === 'reports' ? 'block' : 'none';
+      $('reportsSection').classList.toggle('active-panel', view === 'reports');
+      $('uploadLogSection').style.display = view === 'uploadLog' ? 'block' : 'none';
+      $('uploadLogSection').classList.toggle('active-panel', view === 'uploadLog');
+
+      if (view === 'reports' && lastRows.length) {
+        renderChart();
+        renderPieChart();
+      } else if (view === 'uploadLog') {
+        if (!uploadLogCache[activeLogTab]) fetchUploadLog(activeLogTab);
+        else renderUploadLog();
+      }
+    }
+
+    $('navReports').onclick = () => switchMainView('reports');
+    $('navUploadLog').onclick = () => switchMainView('uploadLog');
+
+    document.querySelectorAll('#logTabGroup button').forEach((btn) => {
+      btn.onclick = () => {
+        const tab = btn.dataset.logtab;
+        activeLogTab = tab;
+        uploadLogSort = { col: null, dir: 'desc' };
+        document.querySelectorAll('#logTabGroup button').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        $('logTableHeading').textContent = tab;
+        $('logKpiTabSub').textContent = tab;
+        if (!uploadLogCache[tab]) fetchUploadLog(tab);
+        else renderUploadLog();
+      };
+    });
+
+    function getFilteredLogRows() {
+      const entry = uploadLogCache[activeLogTab];
+      if (!entry || !Array.isArray(entry.rows)) return [];
+      const headers = entry.headers || [];
+      const q = $('logSearch').value.trim().toLowerCase();
+      const statusFilter = $('logStatusFilter').value;
+
+      let rows = entry.rows;
+      if (statusFilter === 'SUCCESS') {
+        rows = rows.filter((r) => String(getLogField(r, 'Status') || '').trim().toUpperCase() === 'SUCCESS');
+      } else if (statusFilter === 'ERROR') {
+        rows = rows.filter((r) => String(getLogField(r, 'Status') || '').trim().toUpperCase() !== 'SUCCESS');
+      }
+      if (q) {
+        rows = rows.filter((r) => headers.some((h) => String(r[h] ?? '').toLowerCase().includes(q)));
+      }
+      if (uploadLogSort.col) {
+        const col = uploadLogSort.col;
+        const mult = uploadLogSort.dir === 'asc' ? 1 : -1;
+        rows = [...rows].sort((a, b) => {
+          const av = a[col];
+          const bv = b[col];
+          if (av === undefined || av === null || av === '') return 1;
+          if (bv === undefined || bv === null || bv === '') return -1;
+          const an = Number(String(av).replace(/,/g, ''));
+          const bn = Number(String(bv).replace(/,/g, ''));
+          if (!Number.isNaN(an) && !Number.isNaN(bn) && String(av).trim() !== '' && String(bv).trim() !== '') {
+            return (an - bn) * mult;
+          }
+          return String(av).localeCompare(String(bv)) * mult;
+        });
+      }
+      return rows;
+    }
+
+    function getLogField(row, target) {
+      if (!row) return '';
+      const clean = target.toLowerCase().replace(/[^a-z0-9]/g, '');
+      for (const [k, v] of Object.entries(row)) {
+        if (k.toLowerCase().replace(/[^a-z0-9]/g, '') === clean) return v;
+      }
+      return '';
+    }
+
+    function getLogNum(row, target) {
+      const raw = getLogField(row, target);
+      if (raw === undefined || raw === null || raw === '') return 0;
+      const n = Number(String(raw).replace(/,/g, ''));
+      return Number.isNaN(n) ? 0 : n;
+    }
+
+    function isLogNumericCol(col) {
+      return /(rows|matched|skipped|start row)/i.test(col);
+    }
+
+    function renderLogCell(col, val) {
+      const text = val === undefined || val === null ? '' : String(val);
+      if (/^status$/i.test(col.trim())) {
+        const up = text.trim().toUpperCase();
+        const cls = up === 'SUCCESS' ? 'ok' : (/fail|error/i.test(up) ? 'err' : 'warn');
+        return `<td><span class="status-badge ${cls}">${escapeHtml(text || '—')}</span></td>`;
+      }
+      if (/^colou?r$/i.test(col.trim())) {
+        const hex = text.trim();
+        if (/^#[0-9a-fA-F]{3,8}$/.test(hex)) {
+          return `<td><span class="color-pill"><span class="color-dot" style="background:${hex}"></span>${escapeHtml(hex)}</span></td>`;
+        }
+        return `<td>${escapeHtml(text)}</td>`;
+      }
+      const cls = isLogNumericCol(col) ? ' class="num"' : '';
+      return `<td${cls}>${escapeHtml(text)}</td>`;
+    }
+
+    function renderUploadLog() {
+      const entry = uploadLogCache[activeLogTab];
+      const empty = $('logEmpty');
+      const wrap = $('logTableWrap');
+      $('logTableHeading').textContent = activeLogTab;
+      $('logKpiTabSub').textContent = activeLogTab;
+
+      if (!entry) {
+        $('logLastSynced').textContent = 'Not loaded yet';
+        $('btnDownloadLogCsv').disabled = true;
+        empty.innerHTML = '<strong>No upload log entries loaded yet</strong>Click <b>Refresh</b> to fetch the latest rows from this tab.';
+        empty.style.display = 'block';
+        wrap.style.display = 'none';
+        return;
+      }
+
+      $('logLastSynced').textContent = `Synced at ${entry.syncedAt}`;
+      const headers = entry.headers || [];
+      const rows = getFilteredLogRows();
+      const total = entry.rows.length;
+
+      $('btnDownloadLogCsv').disabled = rows.length === 0;
+      $('logRowMeta').textContent = rows.length !== total
+        ? `Showing ${rows.length.toLocaleString()} of ${total.toLocaleString()} rows`
+        : `${total.toLocaleString()} row${total === 1 ? '' : 's'}`;
+
+      // KPIs across displayed rows
+      let okCount = 0, fetched = 0, appended = 0, unmatched = 0, dupes = 0;
+      for (const r of rows) {
+        if (String(getLogField(r, 'Status')).trim().toUpperCase() === 'SUCCESS') okCount++;
+        fetched += getLogNum(r, 'Rows Fetched');
+        appended += getLogNum(r, 'Rows Appended');
+        unmatched += getLogNum(r, 'Skipped Unmatched/Invalid');
+        dupes += getLogNum(r, 'Skipped Duplicate Order IDs');
+      }
+      const pct = rows.length > 0 ? Math.round((okCount / rows.length) * 100) : 0;
+
+      animateNumber($('logKpiRuns'), rows.length, (v) => Math.round(v).toLocaleString());
+      animateNumber($('logKpiSuccess'), pct, (v) => `${Math.round(v)}%`);
+      $('logKpiSuccessSub').textContent = `${okCount.toLocaleString()} of ${rows.length.toLocaleString()} successful`;
+      animateNumber($('logKpiFetched'), fetched, (v) => Math.round(v).toLocaleString());
+      animateNumber($('logKpiAppended'), appended, (v) => Math.round(v).toLocaleString());
+      animateNumber($('logKpiSkipped'), unmatched + dupes, (v) => Math.round(v).toLocaleString());
+      $('logKpiSkippedSub').textContent = `${unmatched.toLocaleString()} unmatched · ${dupes.toLocaleString()} dupes`;
+
+      if (!rows.length) {
+        empty.innerHTML = total === 0
+          ? `<strong>No rows found in ${escapeHtml(activeLogTab)}</strong>Add log entries to the sheet tab and click <b>Refresh</b>.`
+          : '<strong>No matching rows</strong>Try adjusting your search or status filter.';
+        empty.style.display = 'block';
+        wrap.style.display = 'none';
+        return;
+      }
+
+      empty.style.display = 'none';
+      wrap.style.display = 'block';
+
+      const thead = document.querySelector('#logTable thead');
+      thead.innerHTML = '<tr>' + headers.map((h) => {
+        const ind = uploadLogSort.col === h ? `<span class="sort-ind">${uploadLogSort.dir === 'asc' ? '▲' : '▼'}</span>` : '';
+        return `<th data-col="${escapeHtml(h)}">${escapeHtml(h)}${ind}</th>`;
+      }).join('') + '</tr>';
+
+      thead.querySelectorAll('th').forEach((th) => {
+        th.onclick = () => {
+          const col = th.getAttribute('data-col');
+          if (uploadLogSort.col === col) uploadLogSort.dir = uploadLogSort.dir === 'asc' ? 'desc' : 'asc';
+          else uploadLogSort = { col, dir: isLogNumericCol(col) ? 'desc' : 'desc' };
+          renderUploadLog();
+        };
+      });
+
+      const tbody = document.querySelector('#logTable tbody');
+      tbody.innerHTML = rows.map((r) => '<tr>' + headers.map((h) => renderLogCell(h, r[h])).join('') + '</tr>').join('');
+    }
+
+    async function fetchUploadLog(tab = activeLogTab) {
+      if (isLoadingLog || !ensureValidSession()) return;
+      isLoadingLog = true;
+      const btn = $('btnRefreshLog');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span><span>Loading…</span>';
+      setLogStatus(`Loading <strong>${escapeHtml(tab)}</strong> upload log…`);
+
+      try {
+        const t0 = performance.now();
+        const { data } = await callApi(`/api/upload-log?tab=${encodeURIComponent(tab)}`);
+        const elapsed = ((performance.now() - t0) / 1000).toFixed(2);
+        const headers = Array.isArray(data.headers) ? data.headers : (Array.isArray(data.rows) && data.rows[0] ? Object.keys(data.rows[0]) : []);
+        const rows = Array.isArray(data.rows) ? data.rows : [];
+        const syncedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+        uploadLogCache[tab] = { headers, rows, syncedAt };
+        if (tab === activeLogTab) renderUploadLog();
+        setLogStatus(`Loaded <strong>${rows.length.toLocaleString()}</strong> row${rows.length === 1 ? '' : 's'} from <strong>${escapeHtml(tab)}</strong> in ${elapsed}s.`, 'ok');
+        showToast(`Loaded ${tab} upload log (${rows.length.toLocaleString()} rows).`, 'success');
+      } catch (e) {
+        const msg = friendlyError(e);
+        if (activeSession) setLogStatus(escapeHtml(msg), 'err');
+        showToast(`Upload log error: ${msg}`, 'err');
+      } finally {
+        isLoadingLog = false;
+        btn.disabled = false;
+        btn.innerHTML = '<span id="refreshLogText">Refresh</span>';
+      }
+    }
+
+    $('btnRefreshLog').onclick = () => fetchUploadLog(activeLogTab);
+    $('logSearch').addEventListener('input', renderUploadLog);
+    $('logStatusFilter').addEventListener('change', renderUploadLog);
+
+    $('btnDownloadLogCsv').onclick = () => {
+      const entry = uploadLogCache[activeLogTab];
+      const rows = getFilteredLogRows();
+      if (!entry || !rows.length) {
+        showToast('No upload log data to export.', 'err');
+        return;
+      }
+      const headers = entry.headers || [];
+      const lines = [
+        headers.map(csvEscape).join(','),
+        ...rows.map((r) => headers.map((h) => csvEscape(r[h])).join(','))
+      ];
+      const stamp = fmtDate(new Date());
+      const filename = `report_upload-log_${activeLogTab}_${stamp}.csv`;
+      triggerDownload('\uFEFF' + lines.join('\r\n'), filename);
+      showToast(`Downloaded ${rows.length.toLocaleString()} rows → ${filename}`, 'success');
+    };
 
     // ------------------------------------------------------------------
     // Initialize App
