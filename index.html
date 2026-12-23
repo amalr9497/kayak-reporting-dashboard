@@ -2098,6 +2098,24 @@
           </div>
         </div>
 
+        <div class="kpis">
+          <div class="kpi rev" data-hint="Total Actual Revenue (USD) across displayed runs, with 70% share below.">
+            <div class="label">Total Revenue (Actual)</div>
+            <div class="value" id="logKpiTotalActual">$0.00</div>
+            <div class="sub" id="logKpiTotal70">$0.00 at 70%</div>
+          </div>
+          <div class="kpi comm" data-hint="Appended Actual Revenue (USD) across displayed runs, with 70% share below.">
+            <div class="label">Appended Revenue (Actual)</div>
+            <div class="value" id="logKpiAppendedActual">$0.00</div>
+            <div class="sub" id="logKpiAppended70">$0.00 at 70%</div>
+          </div>
+          <div class="kpi ld" data-hint="Omitted Actual Revenue (USD) across displayed runs, with 70% share below.">
+            <div class="label">Omitted Revenue (Actual)</div>
+            <div class="value" id="logKpiOmittedActual">$0.00</div>
+            <div class="sub" id="logKpiOmitted70">$0.00 at 70%</div>
+          </div>
+        </div>
+
         <div class="card">
           <div class="card-header" style="margin-bottom:12px;">
             <h2 class="card-title">ADS Sheet Upload Log — <span id="logTableHeading">Save360</span></h2>
@@ -4146,6 +4164,13 @@
         $(id).dataset.val = '0';
         $(id).textContent = '0';
       });
+      ['logKpiTotalActual', 'logKpiAppendedActual', 'logKpiOmittedActual'].forEach((id) => {
+        $(id).dataset.val = '0';
+        $(id).textContent = '$0.00';
+      });
+      $('logKpiTotal70').textContent = '$0.00 at 70%';
+      $('logKpiAppended70').textContent = '$0.00 at 70%';
+      $('logKpiOmitted70').textContent = '$0.00 at 70%';
       $('logKpiSuccess').dataset.val = '0';
       $('logKpiSuccess').textContent = '0%';
       $('logKpiSuccessSub').textContent = '0 successful';
@@ -4217,9 +4242,9 @@
           const bv = b[col];
           if (av === undefined || av === null || av === '') return 1;
           if (bv === undefined || bv === null || bv === '') return -1;
-          const an = Number(String(av).replace(/,/g, ''));
-          const bn = Number(String(bv).replace(/,/g, ''));
-          if (!Number.isNaN(an) && !Number.isNaN(bn) && String(av).trim() !== '' && String(bv).trim() !== '') {
+          const an = parseLogNumber(av);
+          const bn = parseLogNumber(bv);
+          if (an !== null && bn !== null) {
             return (an - bn) * mult;
           }
           return String(av).localeCompare(String(bv)) * mult;
@@ -4237,15 +4262,29 @@
       return '';
     }
 
+    function parseLogNumber(raw) {
+      if (raw === undefined || raw === null) return null;
+      const cleaned = String(raw).replace(/[$,\s]/g, '').replace(/^USD/i, '');
+      if (cleaned === '') return null;
+      const n = Number(cleaned);
+      return Number.isNaN(n) ? null : n;
+    }
+
     function getLogNum(row, target) {
-      const raw = getLogField(row, target);
-      if (raw === undefined || raw === null || raw === '') return 0;
-      const n = Number(String(raw).replace(/,/g, ''));
-      return Number.isNaN(n) ? 0 : n;
+      const n = parseLogNumber(getLogField(row, target));
+      return n === null ? 0 : n;
     }
 
     function isLogNumericCol(col) {
-      return /(rows|matched|skipped|start row)/i.test(col);
+      return /(rows|matched|skipped|start row|revenue|usd)/i.test(col);
+    }
+
+    function isLogCurrencyCol(col) {
+      return /(revenue|usd)/i.test(col);
+    }
+
+    function formatUsd(val) {
+      return '$' + Number(val || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
     function renderLogCell(col, val) {
@@ -4261,6 +4300,13 @@
           return `<td><span class="color-pill"><span class="color-dot" style="background:${hex}"></span>${escapeHtml(hex)}</span></td>`;
         }
         return `<td>${escapeHtml(text)}</td>`;
+      }
+      if (isLogCurrencyCol(col)) {
+        const n = parseLogNumber(text);
+        if (n !== null) {
+          return `<td class="num">${escapeHtml(formatUsd(n))}</td>`;
+        }
+        return `<td class="num">${escapeHtml(text)}</td>`;
       }
       const cls = isLogNumericCol(col) ? ' class="num"' : '';
       return `<td${cls}>${escapeHtml(text)}</td>`;
@@ -4294,12 +4340,19 @@
 
       // KPIs across displayed rows
       let okCount = 0, fetched = 0, appended = 0, unmatched = 0, dupes = 0;
+      let totalActual = 0, total70 = 0, appActual = 0, app70 = 0, omitActual = 0, omit70 = 0;
       for (const r of rows) {
         if (String(getLogField(r, 'Status')).trim().toUpperCase() === 'SUCCESS') okCount++;
         fetched += getLogNum(r, 'Rows Fetched');
         appended += getLogNum(r, 'Rows Appended');
         unmatched += getLogNum(r, 'Skipped Unmatched/Invalid');
         dupes += getLogNum(r, 'Skipped Duplicate Order IDs');
+        totalActual += getLogNum(r, 'Total Actual Revenue (USD)');
+        total70 += getLogNum(r, 'Total 70% Revenue (USD)');
+        appActual += getLogNum(r, 'Appended Actual Revenue (USD)');
+        app70 += getLogNum(r, 'Appended 70% Revenue (USD)');
+        omitActual += getLogNum(r, 'Omitted Actual Revenue (USD)');
+        omit70 += getLogNum(r, 'Omitted 70% Revenue (USD)');
       }
       const pct = rows.length > 0 ? Math.round((okCount / rows.length) * 100) : 0;
 
@@ -4310,6 +4363,12 @@
       animateNumber($('logKpiAppended'), appended, (v) => Math.round(v).toLocaleString());
       animateNumber($('logKpiSkipped'), unmatched + dupes, (v) => Math.round(v).toLocaleString());
       $('logKpiSkippedSub').textContent = `${unmatched.toLocaleString()} unmatched · ${dupes.toLocaleString()} dupes`;
+      animateNumber($('logKpiTotalActual'), totalActual, formatUsd);
+      $('logKpiTotal70').textContent = `${formatUsd(total70)} at 70%`;
+      animateNumber($('logKpiAppendedActual'), appActual, formatUsd);
+      $('logKpiAppended70').textContent = `${formatUsd(app70)} at 70%`;
+      animateNumber($('logKpiOmittedActual'), omitActual, formatUsd);
+      $('logKpiOmitted70').textContent = `${formatUsd(omit70)} at 70%`;
 
       if (!rows.length) {
         empty.innerHTML = total === 0
@@ -4333,7 +4392,7 @@
         th.onclick = () => {
           const col = th.getAttribute('data-col');
           if (uploadLogSort.col === col) uploadLogSort.dir = uploadLogSort.dir === 'asc' ? 'desc' : 'asc';
-          else uploadLogSort = { col, dir: isLogNumericCol(col) ? 'desc' : 'desc' };
+          else uploadLogSort = { col, dir: (isLogNumericCol(col) || /date|timestamp/i.test(col)) ? 'desc' : 'asc' };
           renderUploadLog();
         };
       });
