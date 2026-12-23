@@ -57,6 +57,8 @@
       --chart-tooltip-border: #475569;
       --btn-neutral-bg: #24324a;
       --btn-neutral-hover: #2f405d;
+      --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      --select-chevron-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23fb923c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
       --radius: 16px;
       --radius-md: 12px;
       --radius-sm: 10px;
@@ -112,6 +114,8 @@
       --chart-tooltip-border: #334155;
       --btn-neutral-bg: #e2e8f0;
       --btn-neutral-hover: #cbd5e1;
+      --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      --select-chevron-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ea580c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     }
 
     * { box-sizing: border-box; }
@@ -436,7 +440,7 @@
     input, select {
       width: 100%;
       padding: 10px 12px;
-      background: var(--input-bg);
+      background-color: var(--input-bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       color: var(--text);
@@ -450,6 +454,46 @@
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
     input::placeholder { color: var(--muted); opacity: 0.78; }
+
+    /* Custom Material Dropdowns (applies to all select elements) */
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      padding: 10px 42px 10px 13px;
+      background-image: var(--select-chevron);
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px 16px;
+      cursor: pointer;
+      text-overflow: ellipsis;
+      line-height: 1.35;
+      box-shadow: var(--shadow-sm);
+    }
+    select:hover {
+      background-color: var(--surface-elevated);
+      background-image: var(--select-chevron-active);
+    }
+    select:focus {
+      background-color: var(--surface-elevated);
+      background-image: var(--select-chevron-active);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    select option,
+    select optgroup {
+      background-color: var(--surface);
+      color: var(--text);
+    }
+    select optgroup {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+    select option {
+      font-weight: 500;
+      font-size: 0.84rem;
+      padding: 6px 10px;
+    }
 
     /* Crisp Date Picker Calendar Icon Visibility (both dark & light themes) */
     input[type="date"] {
@@ -881,8 +925,10 @@
     }
     .control-inline select {
       width: auto;
-      min-width: 150px;
-      padding: 6px 10px;
+      min-width: 155px;
+      padding: 7px 36px 7px 12px;
+      background-position: right 11px center;
+      background-size: 15px 15px;
       font-size: 0.79rem;
     }
     .segmented {
