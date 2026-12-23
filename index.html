@@ -1637,6 +1637,186 @@
     .kpi-breakdown-label { color: var(--muted); font-weight: 550; }
     .kpi-breakdown-val { font-weight: 650; }
 
+    /* Clickable Upload Log Rows */
+    #logTable tbody tr {
+      cursor: pointer;
+      transition: background-color 0.14s var(--ease);
+    }
+    #logTable tbody tr:hover {
+      background: var(--accent-soft);
+    }
+    #logTable tbody tr:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+      background: var(--accent-soft);
+    }
+
+    /* Row Detail Modal (Material Card Popup) */
+    body.modal-open { overflow: hidden; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.60);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s var(--ease);
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-dialog {
+      width: 100%;
+      max-width: 960px;
+      max-height: calc(100vh - 40px);
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      transform: translateY(18px) scale(0.96);
+      opacity: 0;
+      transition: transform 0.26s var(--ease), opacity 0.22s var(--ease);
+    }
+    .modal-backdrop.open .modal-dialog {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    .modal-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 24px 16px;
+      background: var(--surface-elevated);
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .modal-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+    }
+    .modal-title {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .modal-sub {
+      font-size: 0.79rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .modal-header-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-soft);
+      font-size: 1.15rem;
+      line-height: 1;
+      box-shadow: none;
+    }
+    .modal-close:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+      border-color: var(--border-strong);
+      transform: none;
+    }
+    .modal-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      background: var(--bg);
+    }
+    .modal-kpis-top {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-kpis-fin {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-body .kpi {
+      background: var(--surface);
+      margin: 0;
+    }
+    .modal-body .kpi .value { font-size: 1.4rem; }
+    .modal-detail-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .modal-detail-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .modal-detail-text {
+      font-size: 0.86rem;
+      color: var(--text);
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+    .modal-extra-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 24px;
+      background: var(--surface-elevated);
+      border-top: 1px solid var(--border);
+    }
+    .modal-nav-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     /* Floating hover tooltip */
     #floatingTip {
       position: fixed;
@@ -2186,7 +2366,7 @@
         <div class="card">
           <div class="card-header" style="margin-bottom:12px;">
             <h2 class="card-title">ADS Sheet Upload Log — <span id="logTableHeading">Save360</span></h2>
-            <span class="card-hint">Click any column header to sort</span>
+            <span class="card-hint">Click any row for card details · Click a header to sort</span>
           </div>
           <div id="logEmpty" class="empty-state">
             <strong>No upload log entries loaded yet</strong>
@@ -2198,6 +2378,33 @@
         </div>
       </div>
     </main>
+  </div>
+
+  <!-- Upload Log Row Detail Modal -->
+  <div id="logDetailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTargetDate" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-eyebrow" id="modalTabLabel">Save360</span>
+          <h3 class="modal-title" id="modalTargetDate">—</h3>
+          <span class="modal-sub" id="modalTimestamp">—</span>
+        </div>
+        <div class="modal-header-right">
+          <span id="modalStatusBadge"></span>
+          <span id="modalColourPill"></span>
+          <button type="button" class="modal-close" id="btnCloseLogModal" aria-label="Close details">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body" id="logModalBody"></div>
+      <div class="modal-footer">
+        <span class="table-meta" id="modalCounter">Run 1 of 1</span>
+        <div class="modal-nav-group">
+          <button type="button" class="ghost sm" id="btnModalPrev">← Previous</button>
+          <button type="button" class="ghost sm" id="btnModalNext">Next →</button>
+          <button type="button" class="primary sm" id="btnModalDone">Close</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div id="floatingTip" role="tooltip"></div>
@@ -2307,6 +2514,8 @@
     let uploadLogCache = {}; // { Save360: { headers, rows, syncedAt }, Tripsaver: ... }
     let uploadLogSort = { col: null, dir: 'desc' };
     let isLoadingLog = false;
+    let activeLogModalRows = [];
+    let activeLogModalIndex = -1;
 
     // ------------------------------------------------------------------
     // Theme Toggle (Dark / Light)
@@ -4248,6 +4457,7 @@
       $('logKpiSkippedSub').textContent = '0 unmatched · 0 dupes';
       setLogStatus('Select a tab and click <strong>Refresh</strong> to load the upload log.');
       syncCustomSelect($('logStatusFilter'));
+      closeLogModal();
     }
 
     function switchMainView(view) {
@@ -4522,8 +4732,243 @@
       });
 
       const tbody = document.querySelector('#logTable tbody');
-      tbody.innerHTML = rows.map((r) => '<tr>' + headers.map((h) => renderLogCell(h, r[h], r)).join('') + '</tr>').join('');
+      tbody.innerHTML = rows.map((r, idx) => `<tr data-rowidx="${idx}" tabindex="0" title="Click to view card details">` + headers.map((h) => renderLogCell(h, r[h], r)).join('') + '</tr>').join('');
+      tbody.querySelectorAll('tr').forEach((tr) => {
+        const openRow = () => openLogModal(rows, Number(tr.dataset.rowidx));
+        tr.onclick = openRow;
+        tr.onkeydown = (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openRow();
+          }
+        };
+      });
     }
+
+    // ------------------------------------------------------------------
+    // Upload Log Row Detail Modal
+    // ------------------------------------------------------------------
+    function findLogFieldEntry(row, regex) {
+      if (!row) return null;
+      for (const [k, v] of Object.entries(row)) {
+        if (regex.test(k)) return { key: k, value: v };
+      }
+      return null;
+    }
+
+    function openLogModal(rows, idx) {
+      if (!Array.isArray(rows) || !rows[idx]) return;
+      hideTip();
+      closeAllPopovers();
+      activeLogModalRows = rows;
+      activeLogModalIndex = idx;
+      renderLogModal();
+      const modal = $('logDetailModal');
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeLogModal() {
+      const modal = $('logDetailModal');
+      if (!modal) return;
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      activeLogModalIndex = -1;
+    }
+
+    function buildModalDropBadge(omitted, total) {
+      const drop = calcDropPct(omitted, total);
+      if (drop === null) return '<span class="drop-badge zero" data-hint="No total recorded.">—</span>';
+      const isZero = Math.abs(drop) < 0.05;
+      const label = isZero ? '0.0%' : `-${drop.toFixed(1)}%`;
+      const hint = `${drop.toFixed(2)}% of ${formatUsd(total)} total`;
+      return `<span class="drop-badge${isZero ? ' zero' : ''}" data-hint="${escapeHtml(hint)}">${label}</span>`;
+    }
+
+    function renderLogModal() {
+      const r = activeLogModalRows[activeLogModalIndex];
+      if (!r) return;
+
+      const targetDate = getLogField(r, 'Target Date') || 'Run Details';
+      const timestamp = getLogField(r, 'Run Timestamp (IST)') || '';
+      const statusText = String(getLogField(r, 'Status') || '—');
+      const statusUp = statusText.trim().toUpperCase();
+      const statusCls = statusUp === 'SUCCESS' ? 'ok' : (/fail|error/i.test(statusUp) ? 'err' : 'warn');
+      const colourRaw = String(getLogField(r, 'Colour') || getLogField(r, 'Color') || '').trim();
+      const detailsText = String(getLogField(r, 'Details / Error') || '').trim();
+
+      $('modalTabLabel').textContent = activeLogTab;
+      $('modalTargetDate').textContent = String(targetDate);
+      $('modalTimestamp').textContent = timestamp ? `Run at ${timestamp} (IST)` : 'Upload log entry';
+      $('modalStatusBadge').innerHTML = `<span class="status-badge ${statusCls}">${escapeHtml(statusText)}</span>`;
+      $('modalColourPill').innerHTML = /^#[0-9a-fA-F]{3,8}$/.test(colourRaw)
+        ? `<span class="color-pill"><span class="color-dot" style="background:${colourRaw}"></span>${escapeHtml(colourRaw)}</span>`
+        : '';
+
+      const fetched = getLogNum(r, 'Rows Fetched');
+      const appended = getLogNum(r, 'Rows Appended');
+      const appendedPct = fetched > 0 ? `${((appended / fetched) * 100).toFixed(1)}% of fetched` : '—';
+      const matchedEntry = findLogFieldEntry(r, /matched/i);
+      const matchedVal = matchedEntry ? (parseLogNumber(matchedEntry.value) ?? 0) : 0;
+      const matchedLabel = matchedEntry ? matchedEntry.key : 'Matched';
+      const unmatched = getLogNum(r, 'Skipped Unmatched/Invalid');
+      const dupes = getLogNum(r, 'Skipped Duplicate Order IDs');
+      const startRowVal = getLogField(r, 'Start Row');
+
+      const origTotal = getLogNum(r, 'Total Original Revenue (USD)');
+      const origApp = getLogNum(r, 'Appended Original Revenue (USD)');
+      const origOmit = getLogNum(r, 'Omitted Original Revenue (USD)');
+      const actTotal = getLogNum(r, 'Total Actual Commission (USD)');
+      const actApp = getLogNum(r, 'Appended Actual Commission (USD)');
+      const actOmit = getLogNum(r, 'Omitted Actual Commission (USD)');
+      const assTotal = getLogNum(r, 'Total Assumed Commission 70% (USD)');
+      const assApp = getLogNum(r, 'Appended Assumed Commission 70% (USD)');
+      const assOmit = getLogNum(r, 'Omitted Assumed Commission 70% (USD)');
+
+      // Include any extra columns not already shown in the main cards
+      const knownClean = new Set([
+        'runtimestampist', 'applabel', 'targetdate', 'status', 'rowsfetched', 'rowsappended',
+        'skippedunmatchedinvalid', 'skippedduplicateorderids', 'startrow',
+        'totaloriginalrevenueusd', 'totalactualcommissionusd', 'totalassumedcommission70usd',
+        'appendedoriginalrevenueusd', 'appendedactualcommissionusd', 'appendedassumedcommission70usd',
+        'omittedoriginalrevenueusd', 'omittedactualcommissionusd', 'omittedassumedcommission70usd',
+        'detailserror', 'colour', 'color'
+      ]);
+      const extraEntries = Object.entries(r).filter(([k]) => {
+        if (matchedEntry && k === matchedEntry.key) return false;
+        const clean = k.toLowerCase().replace(/[^a-z0-9]/g, '');
+        return !knownClean.has(clean) && String(r[k] ?? '').trim() !== '';
+      });
+
+      const bodyHtml = `
+        <div class="modal-kpis-top">
+          <div class="kpi rev">
+            <div class="label">Rows Fetched</div>
+            <div class="value">${fetched.toLocaleString()}</div>
+            <div class="sub">Input records</div>
+          </div>
+          <div class="kpi comm">
+            <div class="label">Rows Appended</div>
+            <div class="value">${appended.toLocaleString()}</div>
+            <div class="sub">${escapeHtml(appendedPct)}</div>
+          </div>
+          <div class="kpi ld">
+            <div class="label" title="${escapeHtml(matchedLabel)}">${escapeHtml(matchedLabel)}</div>
+            <div class="value">${matchedVal.toLocaleString()}</div>
+            <div class="sub">Matched rows</div>
+          </div>
+          <div class="kpi sr">
+            <div class="label">Total Skipped</div>
+            <div class="value">${(unmatched + dupes).toLocaleString()}</div>
+            <div class="sub">${unmatched.toLocaleString()} unmatched · ${dupes.toLocaleString()} dupes</div>
+          </div>
+          <div class="kpi bk">
+            <div class="label">Start Row</div>
+            <div class="value">${escapeHtml(startRowVal !== '' ? Number(String(startRowVal).replace(/,/g, '')).toLocaleString() : '—')}</div>
+            <div class="sub">Sheet offset</div>
+          </div>
+        </div>
+
+        <div class="modal-kpis-fin">
+          <div class="kpi rev">
+            <div class="label">Original Revenue (USD)</div>
+            <div class="value">${escapeHtml(formatUsd(origTotal))}</div>
+            <div class="kpi-breakdown">
+              <div class="kpi-breakdown-row">
+                <span class="kpi-breakdown-label">Appended</span>
+                <span class="kpi-breakdown-val">${escapeHtml(formatUsd(origApp))}</span>
+              </div>
+              <div class="kpi-breakdown-row">
+                <span class="kpi-breakdown-label">Omitted</span>
+                <span><span class="kpi-breakdown-val">${escapeHtml(formatUsd(origOmit))}</span>${buildModalDropBadge(origOmit, origTotal)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi comm">
+            <div class="label">Actual Commission (USD)</div>
+            <div class="value">${escapeHtml(formatUsd(actTotal))}</div>
+            <div class="kpi-breakdown">
+              <div class="kpi-breakdown-row">
+                <span class="kpi-breakdown-label">Appended</span>
+                <span class="kpi-breakdown-val">${escapeHtml(formatUsd(actApp))}</span>
+              </div>
+              <div class="kpi-breakdown-row">
+                <span class="kpi-breakdown-label">Omitted</span>
+                <span><span class="kpi-breakdown-val">${escapeHtml(formatUsd(actOmit))}</span>${buildModalDropBadge(actOmit, actTotal)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi ld">
+            <div class="label">Assumed Commission 70% (USD)</div>
+            <div class="value">${escapeHtml(formatUsd(assTotal))}</div>
+            <div class="kpi-breakdown">
+              <div class="kpi-breakdown-row">
+                <span class="kpi-breakdown-label">Appended</span>
+                <span class="kpi-breakdown-val">${escapeHtml(formatUsd(assApp))}</span>
+              </div>
+              <div class="kpi-breakdown-row">
+                <span class="kpi-breakdown-label">Omitted</span>
+                <span><span class="kpi-breakdown-val">${escapeHtml(formatUsd(assOmit))}</span>${buildModalDropBadge(assOmit, assTotal)}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-detail-box">
+          <div class="modal-detail-label">Details / Error</div>
+          <div class="modal-detail-text">${escapeHtml(detailsText || 'No additional notes.')}</div>
+        </div>
+
+        ${extraEntries.length ? `
+          <div class="modal-extra-grid">
+            ${extraEntries.map(([k, v]) => `
+              <div class="modal-detail-box">
+                <div class="modal-detail-label">${escapeHtml(k)}</div>
+                <div class="modal-detail-text">${escapeHtml(String(v))}</div>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      `;
+
+      $('logModalBody').innerHTML = bodyHtml;
+      $('modalCounter').textContent = `Run ${activeLogModalIndex + 1} of ${activeLogModalRows.length}`;
+      $('btnModalPrev').disabled = activeLogModalIndex <= 0;
+      $('btnModalNext').disabled = activeLogModalIndex >= activeLogModalRows.length - 1;
+    }
+
+    $('btnCloseLogModal').onclick = closeLogModal;
+    $('btnModalDone').onclick = closeLogModal;
+    $('logDetailModal').onclick = (e) => {
+      if (e.target === $('logDetailModal')) closeLogModal();
+    };
+    $('btnModalPrev').onclick = () => {
+      if (activeLogModalIndex > 0) {
+        activeLogModalIndex--;
+        renderLogModal();
+      }
+    };
+    $('btnModalNext').onclick = () => {
+      if (activeLogModalIndex < activeLogModalRows.length - 1) {
+        activeLogModalIndex++;
+        renderLogModal();
+      }
+    };
+    document.addEventListener('keydown', (e) => {
+      if (!$('logDetailModal').classList.contains('open')) return;
+      if (e.key === 'Escape') closeLogModal();
+      else if (e.key === 'ArrowLeft' && activeLogModalIndex > 0) {
+        activeLogModalIndex--;
+        renderLogModal();
+      } else if (e.key === 'ArrowRight' && activeLogModalIndex < activeLogModalRows.length - 1) {
+        activeLogModalIndex++;
+        renderLogModal();
+      }
+    });
 
     async function fetchUploadLog(tab = activeLogTab) {
       if (isLoadingLog || !ensureValidSession()) return;
